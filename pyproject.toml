@@ -1,0 +1,24 @@
+[project]
+name = "autoaudit-genai-claims"
+version = "0.1.0"
+description = "AI-powered insurance repair-estimate auditor & claims triage copilot (AutoAudit GenAI)."
+readme = "README.md"
+requires-python = ">=3.12"
+dependencies = [
+    "pydantic>=2.7",
+    "datasets>=2.20",
+    "pillow>=10.0",
+    "weasyprint>=62.0",
+    "faker>=25.0",
+]
+
+[tool.uv]
+# This is an application project: it ships standalone scripts under
+# data/scripts/ (not an importable package), so uv manages only the
+# virtual environment + lockfile and does not build/install a package.
+package = false
+
+[dependency-groups]
+dev = [
+    "pytest>=9.2.0",
+]

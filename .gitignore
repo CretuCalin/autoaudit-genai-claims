@@ -159,6 +159,10 @@ ENV/
 env.bak/
 venv.bak/
 
+# Keep the .env template so new contributors know how to configure DYLD for
+# WeasyPrint on macOS; ignore the real, machine-specific .env.
+!.env.example
+
 # Conda environments
 conda-meta/
 
@@ -221,3 +225,16 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# =====================================================================
+# AutoAudit Phase 0 — dataset curation
+# Raw vehicle-damage photos are licensed for non-commercial / research
+# use only and must NOT be redistributed in a public repo. The repo
+# ships the sampling SCRIPTS instead, and raw/ is downloaded locally and
+# later uploaded to S3 in Phase 1.
+# =====================================================================
+data/raw/
+
+# Generated intermediate / downloaded artifacts
+data/eval_dataset.json.bak
+*.tmp
