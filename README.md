@@ -7,10 +7,7 @@
 > Auto-approves clean low-value claims and pauses high-value or mismatched claims
 > for human adjuster sign-off (HITL).
 
-This repo is under active development. See
-[`AutoAudit AI — Comprehensive Implementation Plan.md`](./AutoAudit%20AI%20—%20Comprehensive%20Implementation%20Plan.md)
-for the full architecture and phased roadmap, and [`Phase_0.md`](./Phase_0.md)
-for the data-curation phase we are building first.
+This repo is under active development.
 
 ## Environment (Phase 0)
 
@@ -76,7 +73,7 @@ make test           # run the pytest smoke tests (dev dependency)
 
 ## Data layout
 
-See `Phase_0.md`. Raw images under `data/raw/` are **git-ignored** (the CarDD /
+Raw images under `data/raw/` are **git-ignored** (the CarDD /
 VehiDE datasets are licensed for non-commercial / research use only and must not
 be redistributed in a public repo). The repo ships the *sampling scripts*
 instead; raw photos are downloaded locally and later uploaded to S3 in Phase 1.
