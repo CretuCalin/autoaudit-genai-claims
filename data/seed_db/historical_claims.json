@@ -1,0 +1,2831 @@
+{
+  "schema_version": "1.0",
+  "archive_snapshot_date": "2026-07-01",
+  "source_manifest": "data/raw/image_manifest.csv",
+  "source_split": "archive",
+  "damage_class_to_repair_category": {
+    "dent": "body",
+    "scratch": "body",
+    "crack": "body",
+    "glass shatter": "glazing",
+    "lamp broken": "lighting",
+    "tire flat": "wheels_tyres"
+  },
+  "recycled_reference": {
+    "image_id": "archive_000",
+    "claim_id": "HCL-2026-0001",
+    "sha256": "e1f3f6bbda4f5895927f52de74db433ef6c15adbc40622e4f8ad9c4c18267016",
+    "derived_image_id": "archive_000_recycled",
+    "derived_path": "data/raw/images/derived/archive_000_recycled.jpg"
+  },
+  "claims": [
+    {
+      "claim_id": "HCL-2026-0001",
+      "policy_id": "POL-CASCO-PRM-101",
+      "shop_id": "SHOP-BUC-01",
+      "incident_date": "2026-01-12",
+      "outcome": "settled",
+      "flags": [],
+      "incident_summary": "Collision with another vehicle at a junction. The Audi A4 sustained dent damage to the bodywork. A constatare amiabilă was signed and an authorised body repairer submitted an itemised estimate for panel repair and refinish. The estimate reconciled with the catalogue and the visible damage, and the claim was paid as estimated.",
+      "image": {
+        "image_id": "archive_000",
+        "path": "data/raw/images/damaged/archive_000.jpg",
+        "sha256": "e1f3f6bbda4f5895927f52de74db433ef6c15adbc40622e4f8ad9c4c18267016",
+        "width": 1000,
+        "height": 667,
+        "damage_class": "dent",
+        "bounding_boxes": [
+          {
+            "label": "dent",
+            "bbox": [
+              144.02,
+              141.28,
+              793.27,
+              306.05
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "claim_id": "HCL-2026-0002",
+      "policy_id": "POL-CASCO-PRM-102",
+      "shop_id": "SHOP-BUC-05",
+      "incident_date": "2026-02-18",
+      "outcome": "settled",
+      "flags": [],
+      "incident_summary": "Parking impact against a bollard. The Volvo XC60 sustained a dent to the bodywork; the insured notified the insurer the same day and an authorised body repairer submitted an itemised estimate for panel repair and refinish. The estimate reconciled with the catalogue and the visible damage, and the claim was paid as estimated.",
+      "image": {
+        "image_id": "archive_001",
+        "path": "data/raw/images/damaged/archive_001.jpg",
+        "sha256": "136d76c5c0ff9eedeca2af66271a4d026091c9c9c359791c55ac5f3e514f7a3c",
+        "width": 1000,
+        "height": 667,
+        "damage_class": "dent",
+        "bounding_boxes": [
+          {
+            "label": "dent",
+            "bbox": [
+              528.1,
+              86.81,
+              310.64,
+              383.23
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "claim_id": "HCL-2026-0003",
+      "policy_id": "POL-CASCO-PRM-103",
+      "shop_id": "SHOP-BUC-07",
+      "incident_date": "2026-03-27",
+      "outcome": "adjusted",
+      "flags": [
+        "inflated_labour_hours"
+      ],
+      "incident_summary": "Collision with another vehicle at a junction. The Mercedes-Benz C-Class sustained dent damage to the bodywork. A constatare amiabilă was signed and an authorised body repairer submitted an itemised estimate for panel repair and refinish. The adjuster reduced the billed labour hours to the catalogue standard before payment.",
+      "image": {
+        "image_id": "archive_002",
+        "path": "data/raw/images/damaged/archive_002.jpg",
+        "sha256": "480982832cf91d22c5b945609b3f83265d6f28f7307c830e9d1a15eebab48625",
+        "width": 1000,
+        "height": 667,
+        "damage_class": "dent",
+        "bounding_boxes": [
+          {
+            "label": "dent",
+            "bbox": [
+              50.39,
+              2.13,
+              878.99,
+              660.11
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "claim_id": "HCL-2026-0004",
+      "policy_id": "POL-CASCO-PRM-104",
+      "shop_id": "SHOP-BUC-07",
+      "incident_date": "2026-05-03",
+      "outcome": "settled",
+      "flags": [],
+      "incident_summary": "Parking impact against a bollard. The Seat Leon sustained a dent to the bodywork; the insured notified the insurer the same day and an authorised body repairer submitted an itemised estimate for panel repair and refinish. The estimate reconciled with the catalogue and the visible damage, and the claim was paid as estimated.",
+      "image": {
+        "image_id": "archive_003",
+        "path": "data/raw/images/damaged/archive_003.jpg",
+        "sha256": "9ea247a2b0c29001dfe2d0486496a96492cc61d1c47597ac8efdc080c5207eba",
+        "width": 1000,
+        "height": 642,
+        "damage_class": "dent",
+        "bounding_boxes": [
+          {
+            "label": "dent",
+            "bbox": [
+              720.31,
+              217.68,
+              276.09,
+              268.82
+            ]
+          },
+          {
+            "label": "dent",
+            "bbox": [
+              441.2,
+              263.69,
+              270.16,
+              188.98
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "claim_id": "HCL-2026-0005",
+      "policy_id": "POL-CASCO-PRM-105",
+      "shop_id": "SHOP-CJ-01",
+      "incident_date": "2026-06-09",
+      "outcome": "settled",
+      "flags": [],
+      "incident_summary": "Collision with another vehicle at a junction. The Citroën C3 sustained dent damage to the bodywork. A constatare amiabilă was signed and an authorised body repairer submitted an itemised estimate for panel repair and refinish. The estimate reconciled with the catalogue and the visible damage, and the claim was paid as estimated.",
+      "image": {
+        "image_id": "archive_004",
+        "path": "data/raw/images/damaged/archive_004.jpg",
+        "sha256": "3a31cf41e3c4acdd2cd84e8d242171a7c0209d6a6911efe93c9ddb8d18e1a4f3",
+        "width": 750,
+        "height": 1000,
+        "damage_class": "dent",
+        "bounding_boxes": [
+          {
+            "label": "dent",
+            "bbox": [
+              122.15,
+              413.42,
+              571.81,
+              332.89
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "claim_id": "HCL-2026-0006",
+      "policy_id": "POL-CASCO-PRM-106",
+      "shop_id": "SHOP-CT-01",
+      "incident_date": "2026-01-17",
+      "outcome": "settled",
+      "flags": [],
+      "incident_summary": "Parking impact against a bollard. The Škoda Fabia sustained a dent to the bodywork; the insured notified the insurer the same day and an authorised body repairer submitted an itemised estimate for panel repair and refinish. The estimate reconciled with the catalogue and the visible damage, and the claim was paid as estimated.",
+      "image": {
+        "image_id": "archive_005",
+        "path": "data/raw/images/damaged/archive_005.jpg",
+        "sha256": "2c5df5c7bd475f5ec48ce87ba2ff094f5a04fd08b5525c8e1255a1f756f32518",
+        "width": 1000,
+        "height": 649,
+        "damage_class": "dent",
+        "bounding_boxes": [
+          {
+            "label": "dent",
+            "bbox": [
+              297.19,
+              126.14,
+              609.47,
+              431.23
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "claim_id": "HCL-2026-0007",
+      "policy_id": "POL-CASCO-STD-101",
+      "shop_id": "SHOP-BUC-01",
+      "incident_date": "2026-02-22",
+      "outcome": "settled",
+      "flags": [],
+      "incident_summary": "Collision with another vehicle at a junction. The Dacia Duster sustained dent damage to the bodywork. A constatare amiabilă was signed and an authorised body repairer submitted an itemised estimate for panel repair and refinish. The estimate reconciled with the catalogue and the visible damage, and the claim was paid as estimated.",
+      "image": {
+        "image_id": "archive_006",
+        "path": "data/raw/images/damaged/archive_006.jpg",
+        "sha256": "df3480318617979cf06681a14420902fb4b94439fd15abcebaa418fca96b650c",
+        "width": 1000,
+        "height": 667,
+        "damage_class": "dent",
+        "bounding_boxes": [
+          {
+            "label": "dent",
+            "bbox": [
+              488.34,
+              220.26,
+              146.22,
+              185.33
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "claim_id": "HCL-2026-0008",
+      "policy_id": "POL-CASCO-STD-102",
+      "shop_id": "SHOP-BUC-06",
+      "incident_date": "2026-03-31",
+      "outcome": "adjusted",
+      "flags": [
+        "unrelated_line_items"
+      ],
+      "incident_summary": "Parking impact against a bollard. The Volkswagen Golf sustained a dent to the bodywork; the insured notified the insurer the same day and an authorised body repairer submitted an itemised estimate for panel repair and refinish. The adjuster struck line items unrelated to the visible damage and settled the claim at catalogue rates.",
+      "image": {
+        "image_id": "archive_007",
+        "path": "data/raw/images/damaged/archive_007.jpg",
+        "sha256": "da57a27197f6a96f596b4ec1f68a3ce48f3927936ebf5cf68c9d84b43f9a1b4a",
+        "width": 1000,
+        "height": 652,
+        "damage_class": "dent",
+        "bounding_boxes": [
+          {
+            "label": "dent",
+            "bbox": [
+              405.48,
+              177.16,
+              319.36,
+              272.39
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "claim_id": "HCL-2026-0009",
+      "policy_id": "POL-CASCO-STD-103",
+      "shop_id": "SHOP-BUC-05",
+      "incident_date": "2026-05-07",
+      "outcome": "settled",
+      "flags": [],
+      "incident_summary": "Collision with another vehicle at a junction. The Škoda Octavia sustained dent damage to the bodywork. A constatare amiabilă was signed and an authorised body repairer submitted an itemised estimate for panel repair and refinish. The estimate reconciled with the catalogue and the visible damage, and the claim was paid as estimated.",
+      "image": {
+        "image_id": "archive_008",
+        "path": "data/raw/images/damaged/archive_008.jpg",
+        "sha256": "0e6ab47d86cd87d699c5211fb67cf51acddda992f6aae45bb2118aed4acb29ac",
+        "width": 750,
+        "height": 1000,
+        "damage_class": "dent",
+        "bounding_boxes": [
+          {
+            "label": "dent",
+            "bbox": [
+              163.08,
+              333.63,
+              395.35,
+              360.03
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "claim_id": "HCL-2026-0010",
+      "policy_id": "POL-CASCO-STD-104",
+      "shop_id": "SHOP-BUC-07",
+      "incident_date": "2026-06-13",
+      "outcome": "settled",
+      "flags": [],
+      "incident_summary": "Parking impact against a bollard. The Ford Focus sustained a dent to the bodywork; the insured notified the insurer the same day and an authorised body repairer submitted an itemised estimate for panel repair and refinish. The estimate reconciled with the catalogue and the visible damage, and the claim was paid as estimated.",
+      "image": {
+        "image_id": "archive_009",
+        "path": "data/raw/images/damaged/archive_009.jpg",
+        "sha256": "8e14668386fbf7e924ad534bde5272df0ea2498936da866f2142f8f5b80c33d0",
+        "width": 1000,
+        "height": 667,
+        "damage_class": "dent",
+        "bounding_boxes": [
+          {
+            "label": "dent",
+            "bbox": [
+              0.0,
+              89.35,
+              1000.0,
+              577.65
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "claim_id": "HCL-2026-0011",
+      "policy_id": "POL-CASCO-STD-105",
+      "shop_id": "SHOP-CJ-01",
+      "incident_date": "2026-01-20",
+      "outcome": "settled",
+      "flags": [],
+      "incident_summary": "Collision with another vehicle at a junction. The Toyota Corolla sustained dent damage to the bodywork. A constatare amiabilă was signed and an authorised body repairer submitted an itemised estimate for panel repair and refinish. The estimate reconciled with the catalogue and the visible damage, and the claim was paid as estimated.",
+      "image": {
+        "image_id": "archive_010",
+        "path": "data/raw/images/damaged/archive_010.jpg",
+        "sha256": "98e4e6c13677592810256eedd1af6d86410309ebf97fab68e9368c33f99b4630",
+        "width": 1000,
+        "height": 750,
+        "damage_class": "dent",
+        "bounding_boxes": [
+          {
+            "label": "dent",
+            "bbox": [
+              312.2,
+              223.56,
+              446.09,
+              254.41
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "claim_id": "HCL-2026-0012",
+      "policy_id": "POL-CASCO-STD-106",
+      "shop_id": "SHOP-CT-01",
+      "incident_date": "2026-02-26",
+      "outcome": "settled",
+      "flags": [],
+      "incident_summary": "Parking impact against a bollard. The Renault Clio sustained a dent to the bodywork; the insured notified the insurer the same day and an authorised body repairer submitted an itemised estimate for panel repair and refinish. The estimate reconciled with the catalogue and the visible damage, and the claim was paid as estimated.",
+      "image": {
+        "image_id": "archive_011",
+        "path": "data/raw/images/damaged/archive_011.jpg",
+        "sha256": "8fb2b64e48007ec9008fed6929aacf30371019169cd1a42a439fc39c99fb85e0",
+        "width": 1000,
+        "height": 664,
+        "damage_class": "dent",
+        "bounding_boxes": [
+          {
+            "label": "dent",
+            "bbox": [
+              320.12,
+              174.61,
+              479.18,
+              449.08
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "claim_id": "HCL-2026-0013",
+      "policy_id": "POL-CASCO-STD-107",
+      "shop_id": "SHOP-BUC-07",
+      "incident_date": "2026-04-04",
+      "outcome": "denied",
+      "flags": [
+        "catalogue_rate_breach"
+      ],
+      "incident_summary": "Collision with another vehicle at a junction. The Peugeot 308 sustained dent damage to the bodywork. A constatare amiabilă was signed and an authorised body repairer submitted an itemised estimate for panel repair and refinish. The claim was denied for a repeated catalogue-rate breach and referred under Art. 9.3.",
+      "image": {
+        "image_id": "archive_012",
+        "path": "data/raw/images/damaged/archive_012.jpg",
+        "sha256": "7e3212fb71ad0cba02572b80c67dd7a4aaa5ad92f09d9033892603572e46100f",
+        "width": 1000,
+        "height": 667,
+        "damage_class": "dent",
+        "bounding_boxes": [
+          {
+            "label": "dent",
+            "bbox": [
+              262.46,
+              40.36,
+              642.33,
+              231.53
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "claim_id": "HCL-2026-0014",
+      "policy_id": "POL-CASCO-STD-108",
+      "shop_id": "SHOP-BUC-01",
+      "incident_date": "2026-05-11",
+      "outcome": "settled",
+      "flags": [],
+      "incident_summary": "Parking impact against a bollard. The Hyundai i30 sustained a dent to the bodywork; the insured notified the insurer the same day and an authorised body repairer submitted an itemised estimate for panel repair and refinish. The estimate reconciled with the catalogue and the visible damage, and the claim was paid as estimated.",
+      "image": {
+        "image_id": "archive_013",
+        "path": "data/raw/images/damaged/archive_013.jpg",
+        "sha256": "774ff1d0a82b52833dbae678f84e44c973ccf352f9ba9599b9e14bfabf020eb0",
+        "width": 1000,
+        "height": 662,
+        "damage_class": "dent",
+        "bounding_boxes": [
+          {
+            "label": "dent",
+            "bbox": [
+              165.49,
+              172.99,
+              220.11,
+              310.99
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "claim_id": "HCL-2026-0015",
+      "policy_id": "POL-CASCO-STD-109",
+      "shop_id": "SHOP-BUC-05",
+      "incident_date": "2026-06-17",
+      "outcome": "settled",
+      "flags": [],
+      "incident_summary": "Collision with another vehicle at a junction. The Opel Astra sustained dent damage to the bodywork. A constatare amiabilă was signed and an authorised body repairer submitted an itemised estimate for panel repair and refinish. The estimate reconciled with the catalogue and the visible damage, and the claim was paid as estimated.",
+      "image": {
+        "image_id": "archive_014",
+        "path": "data/raw/images/damaged/archive_014.jpg",
+        "sha256": "93c35bc2866643832d2709f2930a1a0c625493fb543de3ca3281125baa34a906",
+        "width": 1000,
+        "height": 668,
+        "damage_class": "dent",
+        "bounding_boxes": [
+          {
+            "label": "dent",
+            "bbox": [
+              79.0,
+              26.71,
+              514.2,
+              442.42
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "claim_id": "HCL-2026-0016",
+      "policy_id": "POL-CASCO-STD-110",
+      "shop_id": "SHOP-BUC-07",
+      "incident_date": "2026-01-24",
+      "outcome": "settled",
+      "flags": [],
+      "incident_summary": "Side-swipe collision with another vehicle in traffic. The Nissan Qashqai sustained scratch damage to the bodywork; an authorised body repairer submitted an itemised estimate for refinishing the affected panels. The estimate reconciled with the catalogue and the visible damage, and the claim was paid as estimated.",
+      "image": {
+        "image_id": "archive_015",
+        "path": "data/raw/images/damaged/archive_015.jpg",
+        "sha256": "94eee565e056e9ae18ac649b1a90d419ad5534636adbaa191c45cd7265130f59",
+        "width": 1000,
+        "height": 667,
+        "damage_class": "scratch",
+        "bounding_boxes": [
+          {
+            "label": "scratch",
+            "bbox": [
+              161.21,
+              246.64,
+              518.59,
+              361.18
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "claim_id": "HCL-2026-0017",
+      "policy_id": "POL-CASCO-STD-111",
+      "shop_id": "SHOP-CJ-01",
+      "incident_date": "2026-03-02",
+      "outcome": "settled",
+      "flags": [],
+      "incident_summary": "Collision with a stationary vehicle while parking. The Fiat 500 sustained scratches to the painted bodywork. A constatare amiabilă was signed and an authorised body repairer submitted an itemised estimate for panel repair and refinish. The estimate reconciled with the catalogue and the visible damage, and the claim was paid as estimated.",
+      "image": {
+        "image_id": "archive_016",
+        "path": "data/raw/images/damaged/archive_016.jpg",
+        "sha256": "2d5a8269d853ad815cf916e1b413b309b18a422ed3039085785003f280a88960",
+        "width": 1000,
+        "height": 667,
+        "damage_class": "scratch",
+        "bounding_boxes": [
+          {
+            "label": "scratch",
+            "bbox": [
+              379.9,
+              150.41,
+              364.52,
+              268.51
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "claim_id": "HCL-2026-0018",
+      "policy_id": "POL-CASCO-STD-112",
+      "shop_id": "SHOP-BUC-06",
+      "incident_date": "2026-04-08",
+      "outcome": "adjusted",
+      "flags": [
+        "inflated_labour_hours"
+      ],
+      "incident_summary": "Vandalism while the Ford Fiesta was parked overnight, reported to the police. The vehicle sustained scratches to the painted bodywork; an authorised body repairer submitted an itemised estimate for refinishing the affected panels. The adjuster reduced the billed labour hours to the catalogue standard before payment.",
+      "image": {
+        "image_id": "archive_017",
+        "path": "data/raw/images/damaged/archive_017.jpg",
+        "sha256": "e0be1bf6c6f6069d539726081c77497da6a8dce9793df0d0c7914c31696b78a0",
+        "width": 1000,
+        "height": 641,
+        "damage_class": "scratch",
+        "bounding_boxes": [
+          {
+            "label": "scratch",
+            "bbox": [
+              50.14,
+              274.51,
+              503.44,
+              111.63
+            ]
+          },
+          {
+            "label": "scratch",
+            "bbox": [
+              566.61,
+              384.07,
+              224.66,
+              215.72
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "claim_id": "HCL-2026-0019",
+      "policy_id": "POL-CASCO-STD-113",
+      "shop_id": "SHOP-CT-01",
+      "incident_date": "2026-05-15",
+      "outcome": "settled",
+      "flags": [],
+      "incident_summary": "Collision with a stationary vehicle while parking. The Volkswagen Passat sustained scratches to the painted bodywork. A constatare amiabilă was signed and an authorised body repairer submitted an itemised estimate for panel repair and refinish. The estimate reconciled with the catalogue and the visible damage, and the claim was paid as estimated.",
+      "image": {
+        "image_id": "archive_018",
+        "path": "data/raw/images/damaged/archive_018.jpg",
+        "sha256": "5db7e28c5d1bd8a1fa7ab998e7de8a332416a6ebf00c5413d92e85e65c3e8bfa",
+        "width": 1000,
+        "height": 667,
+        "damage_class": "scratch",
+        "bounding_boxes": [
+          {
+            "label": "scratch",
+            "bbox": [
+              560.14,
+              345.64,
+              439.86,
+              242.3
+            ]
+          },
+          {
+            "label": "scratch",
+            "bbox": [
+              294.79,
+              0.0,
+              225.63,
+              336.11
+            ]
+          },
+          {
+            "label": "scratch",
+            "bbox": [
+              366.28,
+              365.02,
+              174.72,
+              123.06
+            ]
+          },
+          {
+            "label": "scratch",
+            "bbox": [
+              531.54,
+              175.63,
+              153.33,
+              81.03
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "claim_id": "HCL-2026-0020",
+      "policy_id": "POL-CASCO-PRM-101",
+      "shop_id": "SHOP-BUC-01",
+      "incident_date": "2026-06-21",
+      "outcome": "settled",
+      "flags": [],
+      "incident_summary": "Side-swipe collision with another vehicle in traffic. The Audi A4 sustained scratch damage to the bodywork; an authorised body repairer submitted an itemised estimate for refinishing the affected panels. The estimate reconciled with the catalogue and the visible damage, and the claim was paid as estimated.",
+      "image": {
+        "image_id": "archive_019",
+        "path": "data/raw/images/damaged/archive_019.jpg",
+        "sha256": "847c3da3ec3cd0f61e5f6343c8c81d6e83d25d4e3f8f4bf2563ca88850acf778",
+        "width": 1000,
+        "height": 750,
+        "damage_class": "scratch",
+        "bounding_boxes": [
+          {
+            "label": "scratch",
+            "bbox": [
+              437.37,
+              395.26,
+              312.11,
+              219.63
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "claim_id": "HCL-2026-0021",
+      "policy_id": "POL-CASCO-PRM-102",
+      "shop_id": "SHOP-BUC-05",
+      "incident_date": "2026-01-28",
+      "outcome": "settled",
+      "flags": [],
+      "incident_summary": "Collision with a stationary vehicle while parking. The Volvo XC60 sustained scratches to the painted bodywork. A constatare amiabilă was signed and an authorised body repairer submitted an itemised estimate for panel repair and refinish. The estimate reconciled with the catalogue and the visible damage, and the claim was paid as estimated.",
+      "image": {
+        "image_id": "archive_020",
+        "path": "data/raw/images/damaged/archive_020.jpg",
+        "sha256": "cb9c3eba32744a8e01d5cd43d410afd920ce1ea439f8997fb14b0bb9edb1cc16",
+        "width": 1000,
+        "height": 750,
+        "damage_class": "scratch",
+        "bounding_boxes": [
+          {
+            "label": "scratch",
+            "bbox": [
+              191.16,
+              314.88,
+              571.17,
+              189.77
+            ]
+          },
+          {
+            "label": "scratch",
+            "bbox": [
+              467.44,
+              235.81,
+              274.42,
+              100.47
+            ]
+          },
+          {
+            "label": "scratch",
+            "bbox": [
+              412.56,
+              587.44,
+              349.77,
+              62.33
+            ]
+          },
+          {
+            "label": "scratch",
+            "bbox": [
+              97.21,
+              632.09,
+              226.05,
+              52.1
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "claim_id": "HCL-2026-0022",
+      "policy_id": "POL-CASCO-PRM-103",
+      "shop_id": "SHOP-BUC-07",
+      "incident_date": "2026-03-06",
+      "outcome": "settled",
+      "flags": [],
+      "incident_summary": "Side-swipe collision with another vehicle in traffic. The Mercedes-Benz C-Class sustained scratch damage to the bodywork; an authorised body repairer submitted an itemised estimate for refinishing the affected panels. The estimate reconciled with the catalogue and the visible damage, and the claim was paid as estimated.",
+      "image": {
+        "image_id": "archive_021",
+        "path": "data/raw/images/damaged/archive_021.jpg",
+        "sha256": "a332c9bd63981b75ec3aa2266a7a12589269f31d38fca6e09e9ac4730f2e7db6",
+        "width": 1000,
+        "height": 667,
+        "damage_class": "scratch",
+        "bounding_boxes": [
+          {
+            "label": "scratch",
+            "bbox": [
+              351.17,
+              195.06,
+              648.83,
+              166.23
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "claim_id": "HCL-2026-0023",
+      "policy_id": "POL-CASCO-PRM-104",
+      "shop_id": "SHOP-BUC-07",
+      "incident_date": "2026-04-12",
+      "outcome": "adjusted",
+      "flags": [
+        "unrelated_line_items"
+      ],
+      "incident_summary": "Collision with a stationary vehicle while parking. The Seat Leon sustained scratches to the painted bodywork. A constatare amiabilă was signed and an authorised body repairer submitted an itemised estimate for panel repair and refinish. The adjuster struck line items unrelated to the visible damage and settled the claim at catalogue rates.",
+      "image": {
+        "image_id": "archive_022",
+        "path": "data/raw/images/damaged/archive_022.jpg",
+        "sha256": "78a76880f7cc0b615cee25675ccf5e7bd817e6fbf48ee73daa5cc19264026e2d",
+        "width": 1000,
+        "height": 667,
+        "damage_class": "scratch",
+        "bounding_boxes": [
+          {
+            "label": "scratch",
+            "bbox": [
+              179.6,
+              347.23,
+              323.34,
+              99.3
+            ]
+          },
+          {
+            "label": "scratch",
+            "bbox": [
+              210.58,
+              240.77,
+              249.46,
+              58.79
+            ]
+          },
+          {
+            "label": "scratch",
+            "bbox": [
+              537.89,
+              329.75,
+              103.28,
+              88.18
+            ]
+          },
+          {
+            "label": "scratch",
+            "bbox": [
+              0.0,
+              435.47,
+              127.96,
+              64.29
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "claim_id": "HCL-2026-0024",
+      "policy_id": "POL-CASCO-PRM-105",
+      "shop_id": "SHOP-CJ-01",
+      "incident_date": "2026-05-19",
+      "outcome": "settled",
+      "flags": [],
+      "incident_summary": "Side-swipe collision with another vehicle in traffic. The Citroën C3 sustained scratch damage to the bodywork; an authorised body repairer submitted an itemised estimate for refinishing the affected panels. The estimate reconciled with the catalogue and the visible damage, and the claim was paid as estimated.",
+      "image": {
+        "image_id": "archive_023",
+        "path": "data/raw/images/damaged/archive_023.jpg",
+        "sha256": "89de01c02a074eda392cf09fc861cd08afbf5881f5b3bcbf6042f0aa75c2d6b2",
+        "width": 1000,
+        "height": 667,
+        "damage_class": "scratch",
+        "bounding_boxes": [
+          {
+            "label": "scratch",
+            "bbox": [
+              398.63,
+              208.95,
+              273.2,
+              259.15
+            ]
+          },
+          {
+            "label": "scratch",
+            "bbox": [
+              567.89,
+              144.42,
+              115.03,
+              73.36
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "claim_id": "HCL-2026-0025",
+      "policy_id": "POL-CASCO-PRM-106",
+      "shop_id": "SHOP-CT-01",
+      "incident_date": "2026-03-31",
+      "outcome": "settled",
+      "flags": [],
+      "incident_summary": "Collision with a stationary vehicle while parking. The Škoda Fabia sustained scratches to the painted bodywork. A constatare amiabilă was signed and an authorised body repairer submitted an itemised estimate for panel repair and refinish. The estimate reconciled with the catalogue and the visible damage, and the claim was paid as estimated.",
+      "image": {
+        "image_id": "archive_024",
+        "path": "data/raw/images/damaged/archive_024.jpg",
+        "sha256": "6a3b59e004065bc98142218e6762e520ca2372d8dd35caa58c8a7c26fd9389ce",
+        "width": 1000,
+        "height": 669,
+        "damage_class": "scratch",
+        "bounding_boxes": [
+          {
+            "label": "scratch",
+            "bbox": [
+              577.45,
+              281.79,
+              246.62,
+              264.39
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "claim_id": "HCL-2026-0026",
+      "policy_id": "POL-CASCO-STD-101",
+      "shop_id": "SHOP-BUC-01",
+      "incident_date": "2026-02-01",
+      "outcome": "settled",
+      "flags": [],
+      "incident_summary": "Side-swipe collision with another vehicle in traffic. The Dacia Duster sustained scratch damage to the bodywork; an authorised body repairer submitted an itemised estimate for refinishing the affected panels. The estimate reconciled with the catalogue and the visible damage, and the claim was paid as estimated.",
+      "image": {
+        "image_id": "archive_025",
+        "path": "data/raw/images/damaged/archive_025.jpg",
+        "sha256": "94d568a43376f9cf27a042b1e7d4c1a98d55ed59c0ed38205aa4ce643b448f62",
+        "width": 1000,
+        "height": 750,
+        "damage_class": "scratch",
+        "bounding_boxes": [
+          {
+            "label": "scratch",
+            "bbox": [
+              618.66,
+              259.58,
+              178.34,
+              168.84
+            ]
+          },
+          {
+            "label": "scratch",
+            "bbox": [
+              324.98,
+              386.8,
+              222.34,
+              61.83
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "claim_id": "HCL-2026-0027",
+      "policy_id": "POL-CASCO-STD-102",
+      "shop_id": "SHOP-BUC-05",
+      "incident_date": "2026-03-10",
+      "outcome": "settled",
+      "flags": [],
+      "incident_summary": "Collision with a stationary vehicle while parking. The Volkswagen Golf sustained scratches to the painted bodywork. A constatare amiabilă was signed and an authorised body repairer submitted an itemised estimate for panel repair and refinish. The estimate reconciled with the catalogue and the visible damage, and the claim was paid as estimated.",
+      "image": {
+        "image_id": "archive_026",
+        "path": "data/raw/images/damaged/archive_026.jpg",
+        "sha256": "4db9a4b9e53f211df3ca9cfce62168ac61fbd0f6489d63b15c8f877a60d60368",
+        "width": 1000,
+        "height": 662,
+        "damage_class": "scratch",
+        "bounding_boxes": [
+          {
+            "label": "scratch",
+            "bbox": [
+              392.78,
+              382.87,
+              308.81,
+              127.16
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "claim_id": "HCL-2026-0028",
+      "policy_id": "POL-CASCO-STD-103",
+      "shop_id": "SHOP-BUC-06",
+      "incident_date": "2026-04-16",
+      "outcome": "denied",
+      "flags": [
+        "catalogue_rate_breach"
+      ],
+      "incident_summary": "Side-swipe collision with another vehicle in traffic. The Škoda Octavia sustained scratch damage to the bodywork; an authorised body repairer submitted an itemised estimate for refinishing the affected panels. The claim was denied for a repeated catalogue-rate breach and referred under Art. 9.3.",
+      "image": {
+        "image_id": "archive_027",
+        "path": "data/raw/images/damaged/archive_027.jpg",
+        "sha256": "fd4a99d8c898405ced9b43b69346328b7b7e76b903d47f1623db02d0e5f95124",
+        "width": 1000,
+        "height": 667,
+        "damage_class": "scratch",
+        "bounding_boxes": [
+          {
+            "label": "scratch",
+            "bbox": [
+              338.42,
+              213.52,
+              391.54,
+              122.91
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "claim_id": "HCL-2026-0029",
+      "policy_id": "POL-CASCO-STD-104",
+      "shop_id": "SHOP-BUC-07",
+      "incident_date": "2026-05-23",
+      "outcome": "settled",
+      "flags": [],
+      "incident_summary": "Collision with a stationary vehicle while parking. The Ford Focus sustained scratches to the painted bodywork. A constatare amiabilă was signed and an authorised body repairer submitted an itemised estimate for panel repair and refinish. The estimate reconciled with the catalogue and the visible damage, and the claim was paid as estimated.",
+      "image": {
+        "image_id": "archive_028",
+        "path": "data/raw/images/damaged/archive_028.jpg",
+        "sha256": "4f25af8589d0d818ccb453b737efb6bf43dcf04210e42c8c2b711f836bf07712",
+        "width": 1000,
+        "height": 667,
+        "damage_class": "scratch",
+        "bounding_boxes": [
+          {
+            "label": "scratch",
+            "bbox": [
+              532.89,
+              340.87,
+              167.67,
+              168.6
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "claim_id": "HCL-2026-0030",
+      "policy_id": "POL-CASCO-STD-105",
+      "shop_id": "SHOP-CJ-01",
+      "incident_date": "2026-06-29",
+      "outcome": "settled",
+      "flags": [],
+      "incident_summary": "Side-swipe collision with another vehicle in traffic. The Toyota Corolla sustained scratch damage to the bodywork; an authorised body repairer submitted an itemised estimate for refinishing the affected panels. The estimate reconciled with the catalogue and the visible damage, and the claim was paid as estimated.",
+      "image": {
+        "image_id": "archive_029",
+        "path": "data/raw/images/damaged/archive_029.jpg",
+        "sha256": "74cbd1faea7d2c9700af5e757ffc3cbb6c7d64f0ecfe7a8a3c30a25a9e58d54f",
+        "width": 1000,
+        "height": 664,
+        "damage_class": "scratch",
+        "bounding_boxes": [
+          {
+            "label": "scratch",
+            "bbox": [
+              49.13,
+              291.99,
+              760.79,
+              203.21
+            ]
+          },
+          {
+            "label": "scratch",
+            "bbox": [
+              904.18,
+              308.1,
+              95.82,
+              164.38
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "claim_id": "HCL-2026-0031",
+      "policy_id": "POL-CASCO-STD-106",
+      "shop_id": "SHOP-CT-01",
+      "incident_date": "2026-02-05",
+      "outcome": "settled",
+      "flags": [],
+      "incident_summary": "Low-speed collision with a wall in a car park. The Renault Clio sustained cracked plastic bodywork and trim. An authorised body repairer submitted an itemised estimate for replacing the cracked parts. The estimate reconciled with the catalogue and the visible damage, and the claim was paid as estimated.",
+      "image": {
+        "image_id": "archive_030",
+        "path": "data/raw/images/damaged/archive_030.jpg",
+        "sha256": "79845e80b2a2cb9511c339845317ef4dc9012c4b3176bc54f56a629cc4cc92ec",
+        "width": 1000,
+        "height": 667,
+        "damage_class": "crack",
+        "bounding_boxes": [
+          {
+            "label": "crack",
+            "bbox": [
+              299.05,
+              226.11,
+              580.04,
+              245.91
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "claim_id": "HCL-2026-0032",
+      "policy_id": "POL-CASCO-STD-107",
+      "shop_id": "SHOP-BUC-01",
+      "incident_date": "2026-03-14",
+      "outcome": "settled",
+      "flags": [],
+      "incident_summary": "Collision with a kerb and a post. The Peugeot 308 sustained cracked plastic bodywork; the insured submitted an itemised estimate from an authorised body repairer. The estimate reconciled with the catalogue and the visible damage, and the claim was paid as estimated.",
+      "image": {
+        "image_id": "archive_031",
+        "path": "data/raw/images/damaged/archive_031.jpg",
+        "sha256": "893fc5b6e1f12ed7053abe381bd69bffa7567dcab690d0c69309b0a1315a5c4a",
+        "width": 1000,
+        "height": 668,
+        "damage_class": "crack",
+        "bounding_boxes": [
+          {
+            "label": "crack",
+            "bbox": [
+              264.88,
+              0.0,
+              195.51,
+              285.15
+            ]
+          },
+          {
+            "label": "crack",
+            "bbox": [
+              359.64,
+              518.77,
+              250.48,
+              113.32
+            ]
+          },
+          {
+            "label": "crack",
+            "bbox": [
+              426.28,
+              459.56,
+              141.11,
+              52.48
+            ]
+          },
+          {
+            "label": "crack",
+            "bbox": [
+              757.08,
+              0.0,
+              36.85,
+              41.06
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "claim_id": "HCL-2026-0033",
+      "policy_id": "POL-CASCO-STD-108",
+      "shop_id": "SHOP-BUC-07",
+      "incident_date": "2026-04-20",
+      "outcome": "adjusted",
+      "flags": [
+        "inflated_labour_hours"
+      ],
+      "incident_summary": "Low-speed collision with a wall in a car park. The Hyundai i30 sustained cracked plastic bodywork and trim. An authorised body repairer submitted an itemised estimate for replacing the cracked parts. The adjuster reduced the billed labour hours to the catalogue standard before payment.",
+      "image": {
+        "image_id": "archive_032",
+        "path": "data/raw/images/damaged/archive_032.jpg",
+        "sha256": "e77c9907e7490644527d5ace169c4d8bb3787c0e2a5c66e3823253f7d95c6659",
+        "width": 1000,
+        "height": 666,
+        "damage_class": "crack",
+        "bounding_boxes": [
+          {
+            "label": "crack",
+            "bbox": [
+              568.72,
+              267.79,
+              334.27,
+              235.91
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "claim_id": "HCL-2026-0034",
+      "policy_id": "POL-CASCO-STD-109",
+      "shop_id": "SHOP-BUC-05",
+      "incident_date": "2026-05-27",
+      "outcome": "settled",
+      "flags": [],
+      "incident_summary": "Collision with a kerb and a post. The Opel Astra sustained cracked plastic bodywork; the insured submitted an itemised estimate from an authorised body repairer. The estimate reconciled with the catalogue and the visible damage, and the claim was paid as estimated.",
+      "image": {
+        "image_id": "archive_033",
+        "path": "data/raw/images/damaged/archive_033.jpg",
+        "sha256": "75faf9ff28d7e0122d337981178a94b498ceb167dd81838cbdb5125ead0d5368",
+        "width": 1000,
+        "height": 696,
+        "damage_class": "crack",
+        "bounding_boxes": [
+          {
+            "label": "crack",
+            "bbox": [
+              404.85,
+              178.04,
+              390.89,
+              169.25
+            ]
+          },
+          {
+            "label": "crack",
+            "bbox": [
+              4.75,
+              253.45,
+              98.45,
+              74.26
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "claim_id": "HCL-2026-0035",
+      "policy_id": "POL-CASCO-STD-110",
+      "shop_id": "SHOP-BUC-07",
+      "incident_date": "2026-01-03",
+      "outcome": "settled",
+      "flags": [],
+      "incident_summary": "Low-speed collision with a wall in a car park. The Nissan Qashqai sustained cracked plastic bodywork and trim. An authorised body repairer submitted an itemised estimate for replacing the cracked parts. The estimate reconciled with the catalogue and the visible damage, and the claim was paid as estimated.",
+      "image": {
+        "image_id": "archive_034",
+        "path": "data/raw/images/damaged/archive_034.jpg",
+        "sha256": "57d03d66abee615059509fccacfa08e8b0e7c93071d96ed872be9ef0e11fcdab",
+        "width": 1000,
+        "height": 664,
+        "damage_class": "crack",
+        "bounding_boxes": [
+          {
+            "label": "crack",
+            "bbox": [
+              412.4,
+              190.42,
+              335.63,
+              212.06
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "claim_id": "HCL-2026-0036",
+      "policy_id": "POL-CASCO-STD-111",
+      "shop_id": "SHOP-CJ-01",
+      "incident_date": "2026-02-09",
+      "outcome": "settled",
+      "flags": [],
+      "incident_summary": "Collision with a kerb and a post. The Fiat 500 sustained cracked plastic bodywork; the insured submitted an itemised estimate from an authorised body repairer. The estimate reconciled with the catalogue and the visible damage, and the claim was paid as estimated.",
+      "image": {
+        "image_id": "archive_035",
+        "path": "data/raw/images/damaged/archive_035.jpg",
+        "sha256": "9c21c4bed433c8a2544a69c6190371e962e14fad2170485a83242c3c9c5906c6",
+        "width": 1000,
+        "height": 667,
+        "damage_class": "crack",
+        "bounding_boxes": [
+          {
+            "label": "crack",
+            "bbox": [
+              237.72,
+              321.18,
+              282.79,
+              79.54
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "claim_id": "HCL-2026-0037",
+      "policy_id": "POL-CASCO-STD-112",
+      "shop_id": "SHOP-CT-01",
+      "incident_date": "2026-03-18",
+      "outcome": "settled",
+      "flags": [],
+      "incident_summary": "Falling debris in a storm cracked the bodywork of the parked Ford Fiesta. An authorised body repairer submitted an itemised estimate for replacing the cracked parts. The estimate reconciled with the catalogue and the visible damage, and the claim was paid as estimated.",
+      "image": {
+        "image_id": "archive_036",
+        "path": "data/raw/images/damaged/archive_036.jpg",
+        "sha256": "742c7063dedb018b487bdd0568b134612153cdef0ac47908b0976ede5b919fc7",
+        "width": 1000,
+        "height": 750,
+        "damage_class": "crack",
+        "bounding_boxes": [
+          {
+            "label": "crack",
+            "bbox": [
+              591.69,
+              327.46,
+              145.23,
+              114.03
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "claim_id": "HCL-2026-0038",
+      "policy_id": "POL-CASCO-STD-113",
+      "shop_id": "SHOP-BUC-06",
+      "incident_date": "2026-04-24",
+      "outcome": "adjusted",
+      "flags": [
+        "unrelated_line_items"
+      ],
+      "incident_summary": "Collision with a kerb and a post. The Volkswagen Passat sustained cracked plastic bodywork; the insured submitted an itemised estimate from an authorised body repairer. The adjuster struck line items unrelated to the visible damage and settled the claim at catalogue rates.",
+      "image": {
+        "image_id": "archive_037",
+        "path": "data/raw/images/damaged/archive_037.jpg",
+        "sha256": "cead47e0023bcd892680a3bfe5595e92d75c2e0f7d2fdc742e5ccb9485e08e61",
+        "width": 1000,
+        "height": 750,
+        "damage_class": "crack",
+        "bounding_boxes": [
+          {
+            "label": "crack",
+            "bbox": [
+              167.05,
+              96.95,
+              832.95,
+              366.62
+            ]
+          },
+          {
+            "label": "crack",
+            "bbox": [
+              743.35,
+              211.09,
+              232.01,
+              112.91
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "claim_id": "HCL-2026-0039",
+      "policy_id": "POL-CASCO-PRM-101",
+      "shop_id": "SHOP-BUC-01",
+      "incident_date": "2026-05-31",
+      "outcome": "settled",
+      "flags": [],
+      "incident_summary": "Low-speed collision with a wall in a car park. The Audi A4 sustained cracked plastic bodywork and trim. An authorised body repairer submitted an itemised estimate for replacing the cracked parts. The estimate reconciled with the catalogue and the visible damage, and the claim was paid as estimated.",
+      "image": {
+        "image_id": "archive_038",
+        "path": "data/raw/images/damaged/archive_038.jpg",
+        "sha256": "4a632500ab27fd695dfde48a3d876a5050f64c7d43f110d55b50acdad2e41191",
+        "width": 1000,
+        "height": 667,
+        "damage_class": "crack",
+        "bounding_boxes": [
+          {
+            "label": "crack",
+            "bbox": [
+              495.68,
+              163.03,
+              287.39,
+              151.56
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "claim_id": "HCL-2026-0040",
+      "policy_id": "POL-CASCO-PRM-102",
+      "shop_id": "SHOP-BUC-05",
+      "incident_date": "2026-01-07",
+      "outcome": "settled",
+      "flags": [],
+      "incident_summary": "Collision with a kerb and a post. The Volvo XC60 sustained cracked plastic bodywork; the insured submitted an itemised estimate from an authorised body repairer. The estimate reconciled with the catalogue and the visible damage, and the claim was paid as estimated.",
+      "image": {
+        "image_id": "archive_039",
+        "path": "data/raw/images/damaged/archive_039.jpg",
+        "sha256": "f382aa699e43b0ce324b0934038b54461d2a9a3b40db98b7865d2e6e3ab87748",
+        "width": 1000,
+        "height": 667,
+        "damage_class": "crack",
+        "bounding_boxes": [
+          {
+            "label": "crack",
+            "bbox": [
+              275.03,
+              331.0,
+              269.05,
+              44.19
+            ]
+          },
+          {
+            "label": "crack",
+            "bbox": [
+              550.68,
+              60.38,
+              26.21,
+              23.23
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "claim_id": "HCL-2026-0041",
+      "policy_id": "POL-CASCO-PRM-103",
+      "shop_id": "SHOP-BUC-07",
+      "incident_date": "2026-02-13",
+      "outcome": "settled",
+      "flags": [],
+      "incident_summary": "Low-speed collision with a wall in a car park. The Mercedes-Benz C-Class sustained cracked plastic bodywork and trim. An authorised body repairer submitted an itemised estimate for replacing the cracked parts. The estimate reconciled with the catalogue and the visible damage, and the claim was paid as estimated.",
+      "image": {
+        "image_id": "archive_040",
+        "path": "data/raw/images/damaged/archive_040.jpg",
+        "sha256": "513b93b9f22c468cbbb7a3886b5e39554297f68371570d54ec44ba546f0ea92a",
+        "width": 1000,
+        "height": 667,
+        "damage_class": "crack",
+        "bounding_boxes": [
+          {
+            "label": "crack",
+            "bbox": [
+              162.03,
+              241.93,
+              220.71,
+              409.77
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "claim_id": "HCL-2026-0042",
+      "policy_id": "POL-CASCO-PRM-104",
+      "shop_id": "SHOP-CJ-01",
+      "incident_date": "2026-03-22",
+      "outcome": "settled",
+      "flags": [],
+      "incident_summary": "Collision with a kerb and a post. The Seat Leon sustained cracked plastic bodywork; the insured submitted an itemised estimate from an authorised body repairer. The estimate reconciled with the catalogue and the visible damage, and the claim was paid as estimated.",
+      "image": {
+        "image_id": "archive_041",
+        "path": "data/raw/images/damaged/archive_041.jpg",
+        "sha256": "f36681c93bbdf9ff4e53439ae847445f780a35cef21172cf6c650f4c317f94ab",
+        "width": 750,
+        "height": 1000,
+        "damage_class": "crack",
+        "bounding_boxes": [
+          {
+            "label": "crack",
+            "bbox": [
+              641.0,
+              361.32,
+              100.86,
+              614.45
+            ]
+          },
+          {
+            "label": "crack",
+            "bbox": [
+              374.19,
+              363.46,
+              191.7,
+              112.31
+            ]
+          },
+          {
+            "label": "crack",
+            "bbox": [
+              385.67,
+              282.19,
+              113.43,
+              125.42
+            ]
+          },
+          {
+            "label": "crack",
+            "bbox": [
+              562.32,
+              205.38,
+              96.56,
+              118.02
+            ]
+          },
+          {
+            "label": "crack",
+            "bbox": [
+              511.1,
+              30.5,
+              76.17,
+              54.23
+            ]
+          },
+          {
+            "label": "crack",
+            "bbox": [
+              458.12,
+              220.51,
+              54.64,
+              46.77
+            ]
+          },
+          {
+            "label": "crack",
+            "bbox": [
+              574.48,
+              337.0,
+              101.57,
+              9.29
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "claim_id": "HCL-2026-0043",
+      "policy_id": "POL-CASCO-PRM-105",
+      "shop_id": "SHOP-BUC-07",
+      "incident_date": "2026-04-28",
+      "outcome": "denied",
+      "flags": [
+        "catalogue_rate_breach"
+      ],
+      "incident_summary": "Low-speed collision with a wall in a car park. The Citroën C3 sustained cracked plastic bodywork and trim. An authorised body repairer submitted an itemised estimate for replacing the cracked parts. The claim was denied for a repeated catalogue-rate breach and referred under Art. 9.3.",
+      "image": {
+        "image_id": "archive_042",
+        "path": "data/raw/images/damaged/archive_042.jpg",
+        "sha256": "11a745d601aa6343059f3e537df3cb29461dbc440e51bb2a89550774b26709b0",
+        "width": 1000,
+        "height": 750,
+        "damage_class": "crack",
+        "bounding_boxes": [
+          {
+            "label": "crack",
+            "bbox": [
+              341.33,
+              382.12,
+              336.52,
+              115.88
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "claim_id": "HCL-2026-0044",
+      "policy_id": "POL-CASCO-PRM-106",
+      "shop_id": "SHOP-CT-01",
+      "incident_date": "2026-03-14",
+      "outcome": "settled",
+      "flags": [],
+      "incident_summary": "Collision with a kerb and a post. The Škoda Fabia sustained cracked plastic bodywork; the insured submitted an itemised estimate from an authorised body repairer. The estimate reconciled with the catalogue and the visible damage, and the claim was paid as estimated.",
+      "image": {
+        "image_id": "archive_043",
+        "path": "data/raw/images/damaged/archive_043.jpg",
+        "sha256": "a6760fe113c7657da88fcb9a868c099344344602a98379b77c80556f73a2555f",
+        "width": 1000,
+        "height": 750,
+        "damage_class": "crack",
+        "bounding_boxes": [
+          {
+            "label": "crack",
+            "bbox": [
+              296.26,
+              322.59,
+              436.18,
+              98.12
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "claim_id": "HCL-2026-0045",
+      "policy_id": "POL-CASCO-STD-101",
+      "shop_id": "SHOP-BUC-01",
+      "incident_date": "2026-01-11",
+      "outcome": "settled",
+      "flags": [],
+      "incident_summary": "Low-speed collision with a wall in a car park. The Dacia Duster sustained cracked plastic bodywork and trim. An authorised body repairer submitted an itemised estimate for replacing the cracked parts. The estimate reconciled with the catalogue and the visible damage, and the claim was paid as estimated.",
+      "image": {
+        "image_id": "archive_044",
+        "path": "data/raw/images/damaged/archive_044.jpg",
+        "sha256": "273ce133b533e0b57aafbed21a96671ef7f49a3a53f7b0c374d824a1fad875bd",
+        "width": 1000,
+        "height": 750,
+        "damage_class": "crack",
+        "bounding_boxes": [
+          {
+            "label": "crack",
+            "bbox": [
+              388.05,
+              461.35,
+              36.65,
+              137.12
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "claim_id": "HCL-2026-0046",
+      "policy_id": "POL-CASCO-STD-102",
+      "shop_id": "SHOP-BUC-02",
+      "incident_date": "2026-02-17",
+      "outcome": "settled",
+      "flags": [],
+      "incident_summary": "Vandalism in a public car park, reported to the police. The Volkswagen Golf sustained shattered window glass; a glazing specialist submitted an itemised estimate for replacing the broken glass. The estimate reconciled with the catalogue and the visible damage, and the claim was paid as estimated.",
+      "image": {
+        "image_id": "archive_045",
+        "path": "data/raw/images/damaged/archive_045.jpg",
+        "sha256": "739ab9587c63fcaa8fa7ac5d7ce9507b55fa1363702543537ff2d11c734bf7ab",
+        "width": 1000,
+        "height": 667,
+        "damage_class": "glass shatter",
+        "bounding_boxes": [
+          {
+            "label": "glass shatter",
+            "bbox": [
+              122.08,
+              151.32,
+              773.79,
+              270.11
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "claim_id": "HCL-2026-0047",
+      "policy_id": "POL-CASCO-STD-103",
+      "shop_id": "SHOP-BUC-05",
+      "incident_date": "2026-03-26",
+      "outcome": "settled",
+      "flags": [],
+      "incident_summary": "Impact from falling debris during a storm. The Škoda Octavia sustained shattered window glass. A glazing specialist submitted an itemised estimate for a glass unit, fitting kit and labour. The estimate reconciled with the catalogue and the visible damage, and the claim was paid as estimated.",
+      "image": {
+        "image_id": "archive_046",
+        "path": "data/raw/images/damaged/archive_046.jpg",
+        "sha256": "c8872ec925cf3af999d3ab80cbba100e939fadaf0fd4661b9cad60f4b46343be",
+        "width": 1000,
+        "height": 667,
+        "damage_class": "glass shatter",
+        "bounding_boxes": [
+          {
+            "label": "glass shatter",
+            "bbox": [
+              0.0,
+              32.74,
+              1000.0,
+              514.35
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "claim_id": "HCL-2026-0048",
+      "policy_id": "POL-CASCO-STD-104",
+      "shop_id": "SHOP-BUC-02",
+      "incident_date": "2026-05-02",
+      "outcome": "adjusted",
+      "flags": [
+        "inflated_labour_hours"
+      ],
+      "incident_summary": "Vandalism in a public car park, reported to the police. The Ford Focus sustained shattered window glass; a glazing specialist submitted an itemised estimate for replacing the broken glass. The adjuster reduced the billed labour hours to the catalogue standard before payment.",
+      "image": {
+        "image_id": "archive_047",
+        "path": "data/raw/images/damaged/archive_047.jpg",
+        "sha256": "a8f7088970654abf113911862d2e04eee82471bafbb68498d987b034bf9c5803",
+        "width": 1000,
+        "height": 488,
+        "damage_class": "glass shatter",
+        "bounding_boxes": [
+          {
+            "label": "glass shatter",
+            "bbox": [
+              460.99,
+              0.0,
+              539.01,
+              463.37
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "claim_id": "HCL-2026-0049",
+      "policy_id": "POL-CASCO-STD-105",
+      "shop_id": "SHOP-CJ-01",
+      "incident_date": "2026-06-08",
+      "outcome": "settled",
+      "flags": [],
+      "incident_summary": "Impact from falling debris during a storm. The Toyota Corolla sustained shattered window glass. A glazing specialist submitted an itemised estimate for a glass unit, fitting kit and labour. The estimate reconciled with the catalogue and the visible damage, and the claim was paid as estimated.",
+      "image": {
+        "image_id": "archive_048",
+        "path": "data/raw/images/damaged/archive_048.jpg",
+        "sha256": "30c51448bcbfed2fb665640b126e8f349cac6c6118db322408b376ea79f27403",
+        "width": 1000,
+        "height": 658,
+        "damage_class": "glass shatter",
+        "bounding_boxes": [
+          {
+            "label": "glass shatter",
+            "bbox": [
+              0.0,
+              129.85,
+              1000.0,
+              528.15
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "claim_id": "HCL-2026-0050",
+      "policy_id": "POL-CASCO-STD-106",
+      "shop_id": "SHOP-TM-01",
+      "incident_date": "2026-01-15",
+      "outcome": "settled",
+      "flags": [],
+      "incident_summary": "Vandalism in a public car park, reported to the police. The Renault Clio sustained shattered window glass; a glazing specialist submitted an itemised estimate for replacing the broken glass. The estimate reconciled with the catalogue and the visible damage, and the claim was paid as estimated.",
+      "image": {
+        "image_id": "archive_049",
+        "path": "data/raw/images/damaged/archive_049.jpg",
+        "sha256": "b654bee38c8f8b9b1a904524adfff287d5ac480f45d7f8eae6132611ebc2b32c",
+        "width": 667,
+        "height": 1000,
+        "damage_class": "glass shatter",
+        "bounding_boxes": [
+          {
+            "label": "glass shatter",
+            "bbox": [
+              164.73,
+              337.44,
+              401.99,
+              193.54
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "claim_id": "HCL-2026-0051",
+      "policy_id": "POL-CASCO-STD-107",
+      "shop_id": "SHOP-BUC-02",
+      "incident_date": "2026-02-21",
+      "outcome": "settled",
+      "flags": [],
+      "incident_summary": "Impact from falling debris during a storm. The Peugeot 308 sustained shattered window glass. A glazing specialist submitted an itemised estimate for a glass unit, fitting kit and labour. The estimate reconciled with the catalogue and the visible damage, and the claim was paid as estimated.",
+      "image": {
+        "image_id": "archive_050",
+        "path": "data/raw/images/damaged/archive_050.jpg",
+        "sha256": "fbf7490191e0fcf8891c0249c358fc3fcbc115840af088a7d3639ed5f3588e88",
+        "width": 1000,
+        "height": 671,
+        "damage_class": "glass shatter",
+        "bounding_boxes": [
+          {
+            "label": "glass shatter",
+            "bbox": [
+              0.0,
+              0.0,
+              1000.0,
+              671.0
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "claim_id": "HCL-2026-0052",
+      "policy_id": "POL-CASCO-STD-108",
+      "shop_id": "SHOP-BUC-05",
+      "incident_date": "2026-03-30",
+      "outcome": "settled",
+      "flags": [],
+      "incident_summary": "Vandalism in a public car park, reported to the police. The Hyundai i30 sustained shattered window glass; a glazing specialist submitted an itemised estimate for replacing the broken glass. The estimate reconciled with the catalogue and the visible damage, and the claim was paid as estimated.",
+      "image": {
+        "image_id": "archive_051",
+        "path": "data/raw/images/damaged/archive_051.jpg",
+        "sha256": "bf1090df9e5384a5f842ee97c44eafdbe0c0c6b3af5632eccabc550cd411aa40",
+        "width": 1000,
+        "height": 539,
+        "damage_class": "glass shatter",
+        "bounding_boxes": [
+          {
+            "label": "glass shatter",
+            "bbox": [
+              25.8,
+              76.13,
+              945.4,
+              369.77
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "claim_id": "HCL-2026-0053",
+      "policy_id": "POL-CASCO-STD-109",
+      "shop_id": "SHOP-BUC-02",
+      "incident_date": "2026-05-06",
+      "outcome": "adjusted",
+      "flags": [
+        "unrelated_line_items"
+      ],
+      "incident_summary": "Impact from falling debris during a storm. The Opel Astra sustained shattered window glass. A glazing specialist submitted an itemised estimate for a glass unit, fitting kit and labour. The adjuster struck line items unrelated to the visible damage and settled the claim at catalogue rates.",
+      "image": {
+        "image_id": "archive_052",
+        "path": "data/raw/images/damaged/archive_052.jpg",
+        "sha256": "876622e4ee58da238d539b301c508464a0c58e27b104ab6d259ff870971d552a",
+        "width": 1000,
+        "height": 667,
+        "damage_class": "glass shatter",
+        "bounding_boxes": [
+          {
+            "label": "glass shatter",
+            "bbox": [
+              0.0,
+              65.35,
+              951.96,
+              601.65
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "claim_id": "HCL-2026-0054",
+      "policy_id": "POL-CASCO-STD-110",
+      "shop_id": "SHOP-CJ-01",
+      "incident_date": "2026-06-12",
+      "outcome": "settled",
+      "flags": [],
+      "incident_summary": "Vandalism in a public car park, reported to the police. The Nissan Qashqai sustained shattered window glass; a glazing specialist submitted an itemised estimate for replacing the broken glass. The estimate reconciled with the catalogue and the visible damage, and the claim was paid as estimated.",
+      "image": {
+        "image_id": "archive_053",
+        "path": "data/raw/images/damaged/archive_053.jpg",
+        "sha256": "bcb17c1321ee4a28fc27d05726d8629520b67f621050ec5e08646714776405f7",
+        "width": 1000,
+        "height": 658,
+        "damage_class": "glass shatter",
+        "bounding_boxes": [
+          {
+            "label": "glass shatter",
+            "bbox": [
+              0.0,
+              0.0,
+              1000.0,
+              658.0
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "claim_id": "HCL-2026-0055",
+      "policy_id": "POL-CASCO-STD-111",
+      "shop_id": "SHOP-TM-01",
+      "incident_date": "2026-01-19",
+      "outcome": "settled",
+      "flags": [],
+      "incident_summary": "Impact from falling debris during a storm. The Fiat 500 sustained shattered window glass. A glazing specialist submitted an itemised estimate for a glass unit, fitting kit and labour. The estimate reconciled with the catalogue and the visible damage, and the claim was paid as estimated.",
+      "image": {
+        "image_id": "archive_054",
+        "path": "data/raw/images/damaged/archive_054.jpg",
+        "sha256": "e3fd957f34984d69111bff904ec189c27dcbd96221257f02055db56875d038d6",
+        "width": 1000,
+        "height": 667,
+        "damage_class": "glass shatter",
+        "bounding_boxes": [
+          {
+            "label": "glass shatter",
+            "bbox": [
+              0.0,
+              33.24,
+              1000.0,
+              633.76
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "claim_id": "HCL-2026-0056",
+      "policy_id": "POL-CASCO-STD-112",
+      "shop_id": "SHOP-BUC-02",
+      "incident_date": "2026-02-25",
+      "outcome": "settled",
+      "flags": [],
+      "incident_summary": "Vandalism while the Ford Fiesta was parked, reported to the police. The vehicle sustained shattered window glass; a glazing specialist submitted an itemised estimate for replacing the broken glass. The estimate reconciled with the catalogue and the visible damage, and the claim was paid as estimated.",
+      "image": {
+        "image_id": "archive_055",
+        "path": "data/raw/images/damaged/archive_055.jpg",
+        "sha256": "71aff4d747db62c07fa7834473c72b32a37fac724fd38882fd4aa6bc464a16bf",
+        "width": 1000,
+        "height": 750,
+        "damage_class": "glass shatter",
+        "bounding_boxes": [
+          {
+            "label": "glass shatter",
+            "bbox": [
+              0.0,
+              0.0,
+              1000.0,
+              750.0
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "claim_id": "HCL-2026-0057",
+      "policy_id": "POL-CASCO-STD-113",
+      "shop_id": "SHOP-BUC-05",
+      "incident_date": "2026-04-03",
+      "outcome": "settled",
+      "flags": [],
+      "incident_summary": "Impact from falling debris during a storm. The Volkswagen Passat sustained shattered window glass. A glazing specialist submitted an itemised estimate for a glass unit, fitting kit and labour. The estimate reconciled with the catalogue and the visible damage, and the claim was paid as estimated.",
+      "image": {
+        "image_id": "archive_056",
+        "path": "data/raw/images/damaged/archive_056.jpg",
+        "sha256": "a556f48ff2f2cb190097e1a88f9041953cf40d4d9fa50a1e95f61549f01d449f",
+        "width": 1000,
+        "height": 667,
+        "damage_class": "glass shatter",
+        "bounding_boxes": [
+          {
+            "label": "glass shatter",
+            "bbox": [
+              80.04,
+              107.02,
+              841.79,
+              191.62
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "claim_id": "HCL-2026-0058",
+      "policy_id": "POL-CASCO-PRM-101",
+      "shop_id": "SHOP-BUC-02",
+      "incident_date": "2026-05-10",
+      "outcome": "denied",
+      "flags": [
+        "catalogue_rate_breach"
+      ],
+      "incident_summary": "Vandalism in a public car park, reported to the police. The Audi A4 sustained shattered window glass; a glazing specialist submitted an itemised estimate for replacing the broken glass. The claim was denied for a repeated catalogue-rate breach and referred under Art. 9.3.",
+      "image": {
+        "image_id": "archive_057",
+        "path": "data/raw/images/damaged/archive_057.jpg",
+        "sha256": "bd99a43b3fbbc6f9b741fbc7789e3061ef326d2072f6b696da237a05802b13a1",
+        "width": 1000,
+        "height": 667,
+        "damage_class": "glass shatter",
+        "bounding_boxes": [
+          {
+            "label": "glass shatter",
+            "bbox": [
+              291.6,
+              187.77,
+              708.4,
+              326.03
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "claim_id": "HCL-2026-0059",
+      "policy_id": "POL-CASCO-PRM-102",
+      "shop_id": "SHOP-CJ-01",
+      "incident_date": "2026-06-16",
+      "outcome": "settled",
+      "flags": [],
+      "incident_summary": "Impact from falling debris during a storm. The Volvo XC60 sustained shattered window glass. A glazing specialist submitted an itemised estimate for a glass unit, fitting kit and labour. The estimate reconciled with the catalogue and the visible damage, and the claim was paid as estimated.",
+      "image": {
+        "image_id": "archive_058",
+        "path": "data/raw/images/damaged/archive_058.jpg",
+        "sha256": "413761dfb42c33dc713f0f50a9357d623ca746bf239952a8713f97901e05ca39",
+        "width": 1000,
+        "height": 667,
+        "damage_class": "glass shatter",
+        "bounding_boxes": [
+          {
+            "label": "glass shatter",
+            "bbox": [
+              32.39,
+              132.33,
+              940.37,
+              407.72
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "claim_id": "HCL-2026-0060",
+      "policy_id": "POL-CASCO-PRM-103",
+      "shop_id": "SHOP-TM-01",
+      "incident_date": "2026-01-23",
+      "outcome": "settled",
+      "flags": [],
+      "incident_summary": "Vandalism in a public car park, reported to the police. The Mercedes-Benz C-Class sustained shattered window glass; a glazing specialist submitted an itemised estimate for replacing the broken glass. The estimate reconciled with the catalogue and the visible damage, and the claim was paid as estimated.",
+      "image": {
+        "image_id": "archive_059",
+        "path": "data/raw/images/damaged/archive_059.jpg",
+        "sha256": "850c66ae9d4bae59362efb90d6c3d7824c0cf370154ed1f5b4242e79458bb2c6",
+        "width": 1000,
+        "height": 667,
+        "damage_class": "glass shatter",
+        "bounding_boxes": [
+          {
+            "label": "glass shatter",
+            "bbox": [
+              0.0,
+              0.0,
+              661.14,
+              643.28
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "claim_id": "HCL-2026-0061",
+      "policy_id": "POL-CASCO-PRM-104",
+      "shop_id": "SHOP-BUC-04",
+      "incident_date": "2026-03-01",
+      "outcome": "settled",
+      "flags": [],
+      "incident_summary": "Collision in which the wheel struck a kerb. The Seat Leon sustained a flat tyre as a consequence of the impact. A wheels and tyres specialist submitted an itemised estimate for a replacement tyre and wheel fitting. The estimate reconciled with the catalogue and the visible damage, and the claim was paid as estimated.",
+      "image": {
+        "image_id": "archive_060",
+        "path": "data/raw/images/damaged/archive_060.jpg",
+        "sha256": "56f8fb1b164515cd1972363068c3f3ded69baf1b48a0904c677346da33526f02",
+        "width": 1000,
+        "height": 667,
+        "damage_class": "tire flat",
+        "bounding_boxes": [
+          {
+            "label": "tire flat",
+            "bbox": [
+              220.49,
+              36.83,
+              520.36,
+              569.17
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "claim_id": "HCL-2026-0062",
+      "policy_id": "POL-CASCO-PRM-105",
+      "shop_id": "SHOP-BUC-05",
+      "incident_date": "2026-04-07",
+      "outcome": "settled",
+      "flags": [],
+      "incident_summary": "Impact with road debris during a collision. The Citroën C3 sustained tyre damage as a consequence of the insured impact; a wheels and tyres specialist submitted an itemised estimate for the replacement. The estimate reconciled with the catalogue and the visible damage, and the claim was paid as estimated.",
+      "image": {
+        "image_id": "archive_061",
+        "path": "data/raw/images/damaged/archive_061.jpg",
+        "sha256": "f986d1511203297ba5a90dbbbbb4f87f1d58ce360cc37e2cc9fd8ae7aae1adbf",
+        "width": 1000,
+        "height": 670,
+        "damage_class": "tire flat",
+        "bounding_boxes": [
+          {
+            "label": "tire flat",
+            "bbox": [
+              118.53,
+              62.67,
+              749.27,
+              518.83
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "claim_id": "HCL-2026-0063",
+      "policy_id": "POL-CASCO-PRM-106",
+      "shop_id": "SHOP-BUC-04",
+      "incident_date": "2026-02-25",
+      "outcome": "adjusted",
+      "flags": [
+        "inflated_labour_hours"
+      ],
+      "incident_summary": "Collision in which the wheel struck a kerb. The Škoda Fabia sustained a flat tyre as a consequence of the impact. A wheels and tyres specialist submitted an itemised estimate for a replacement tyre and wheel fitting. The adjuster reduced the billed labour hours to the catalogue standard before payment.",
+      "image": {
+        "image_id": "archive_062",
+        "path": "data/raw/images/damaged/archive_062.jpg",
+        "sha256": "70a1867b2e163f22ac43604f5f1d6436390b38f5a2ec90d1faad159b7727ab8c",
+        "width": 1000,
+        "height": 667,
+        "damage_class": "tire flat",
+        "bounding_boxes": [
+          {
+            "label": "tire flat",
+            "bbox": [
+              512.79,
+              19.24,
+              487.21,
+              647.76
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "claim_id": "HCL-2026-0064",
+      "policy_id": "POL-CASCO-STD-101",
+      "shop_id": "SHOP-CT-01",
+      "incident_date": "2026-06-20",
+      "outcome": "settled",
+      "flags": [],
+      "incident_summary": "Impact with road debris during a collision. The Dacia Duster sustained tyre damage as a consequence of the insured impact; a wheels and tyres specialist submitted an itemised estimate for the replacement. The estimate reconciled with the catalogue and the visible damage, and the claim was paid as estimated.",
+      "image": {
+        "image_id": "archive_063",
+        "path": "data/raw/images/damaged/archive_063.jpg",
+        "sha256": "5e75b774daf4c5647ceec0e9330459ea1aaebc3b0fbc82c0724ed573a24c93ed",
+        "width": 1000,
+        "height": 665,
+        "damage_class": "tire flat",
+        "bounding_boxes": [
+          {
+            "label": "tire flat",
+            "bbox": [
+              527.91,
+              58.34,
+              329.59,
+              475.52
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "claim_id": "HCL-2026-0065",
+      "policy_id": "POL-CASCO-STD-102",
+      "shop_id": "SHOP-IS-01",
+      "incident_date": "2026-01-27",
+      "outcome": "settled",
+      "flags": [],
+      "incident_summary": "Collision in which the wheel struck a kerb. The Volkswagen Golf sustained a flat tyre as a consequence of the impact. A wheels and tyres specialist submitted an itemised estimate for a replacement tyre and wheel fitting. The estimate reconciled with the catalogue and the visible damage, and the claim was paid as estimated.",
+      "image": {
+        "image_id": "archive_064",
+        "path": "data/raw/images/damaged/archive_064.jpg",
+        "sha256": "69641f0c8993ccb9a766ff8a6f07f382325a808d978d5e5c75b1a04e6db5fb88",
+        "width": 1000,
+        "height": 667,
+        "damage_class": "tire flat",
+        "bounding_boxes": [
+          {
+            "label": "tire flat",
+            "bbox": [
+              265.14,
+              33.71,
+              659.02,
+              612.74
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "claim_id": "HCL-2026-0066",
+      "policy_id": "POL-CASCO-STD-103",
+      "shop_id": "SHOP-BUC-04",
+      "incident_date": "2026-03-05",
+      "outcome": "settled",
+      "flags": [],
+      "incident_summary": "Impact with road debris during a collision. The Škoda Octavia sustained tyre damage as a consequence of the insured impact; a wheels and tyres specialist submitted an itemised estimate for the replacement. The estimate reconciled with the catalogue and the visible damage, and the claim was paid as estimated.",
+      "image": {
+        "image_id": "archive_065",
+        "path": "data/raw/images/damaged/archive_065.jpg",
+        "sha256": "d58f654d88960afc980eb31ab19aeeee74ee7a13cc460198e3855ab88d529074",
+        "width": 1000,
+        "height": 667,
+        "damage_class": "tire flat",
+        "bounding_boxes": [
+          {
+            "label": "tire flat",
+            "bbox": [
+              263.88,
+              0.0,
+              526.07,
+              578.38
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "claim_id": "HCL-2026-0067",
+      "policy_id": "POL-CASCO-STD-104",
+      "shop_id": "SHOP-BUC-05",
+      "incident_date": "2026-04-11",
+      "outcome": "settled",
+      "flags": [],
+      "incident_summary": "Collision in which the wheel struck a kerb. The Ford Focus sustained a flat tyre as a consequence of the impact. A wheels and tyres specialist submitted an itemised estimate for a replacement tyre and wheel fitting. The estimate reconciled with the catalogue and the visible damage, and the claim was paid as estimated.",
+      "image": {
+        "image_id": "archive_066",
+        "path": "data/raw/images/damaged/archive_066.jpg",
+        "sha256": "78d346db28013e9c3686c77929d3d90e8d1937f6a8a045ebd248dc94c8cf5fdd",
+        "width": 1000,
+        "height": 750,
+        "damage_class": "tire flat",
+        "bounding_boxes": [
+          {
+            "label": "tire flat",
+            "bbox": [
+              462.88,
+              220.49,
+              379.73,
+              390.48
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "claim_id": "HCL-2026-0068",
+      "policy_id": "POL-CASCO-STD-105",
+      "shop_id": "SHOP-BUC-04",
+      "incident_date": "2026-05-18",
+      "outcome": "adjusted",
+      "flags": [
+        "unrelated_line_items"
+      ],
+      "incident_summary": "Impact with road debris during a collision. The Toyota Corolla sustained tyre damage as a consequence of the insured impact; a wheels and tyres specialist submitted an itemised estimate for the replacement. The adjuster struck line items unrelated to the visible damage and settled the claim at catalogue rates.",
+      "image": {
+        "image_id": "archive_067",
+        "path": "data/raw/images/damaged/archive_067.jpg",
+        "sha256": "8f24bca9c436f1331dab97510ae5c24d69f73dd4b66d97766140a50a69e1b15f",
+        "width": 1000,
+        "height": 667,
+        "damage_class": "tire flat",
+        "bounding_boxes": [
+          {
+            "label": "tire flat",
+            "bbox": [
+              121.21,
+              18.63,
+              419.44,
+              531.95
+            ]
+          },
+          {
+            "label": "tire flat",
+            "bbox": [
+              901.35,
+              0.0,
+              98.65,
+              123.7
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "claim_id": "HCL-2026-0069",
+      "policy_id": "POL-CASCO-STD-106",
+      "shop_id": "SHOP-CT-01",
+      "incident_date": "2026-06-24",
+      "outcome": "settled",
+      "flags": [],
+      "incident_summary": "Collision in which the wheel struck a kerb. The Renault Clio sustained a flat tyre as a consequence of the impact. A wheels and tyres specialist submitted an itemised estimate for a replacement tyre and wheel fitting. The estimate reconciled with the catalogue and the visible damage, and the claim was paid as estimated.",
+      "image": {
+        "image_id": "archive_068",
+        "path": "data/raw/images/damaged/archive_068.jpg",
+        "sha256": "bc9a94fb80efa4856270aa499443c4b72da225660d98bffff6065c973c9cfba8",
+        "width": 1000,
+        "height": 710,
+        "damage_class": "tire flat",
+        "bounding_boxes": [
+          {
+            "label": "tire flat",
+            "bbox": [
+              185.41,
+              86.14,
+              646.28,
+              587.7
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "claim_id": "HCL-2026-0070",
+      "policy_id": "POL-CASCO-STD-107",
+      "shop_id": "SHOP-IS-01",
+      "incident_date": "2026-01-31",
+      "outcome": "settled",
+      "flags": [],
+      "incident_summary": "Impact with road debris during a collision. The Peugeot 308 sustained tyre damage as a consequence of the insured impact; a wheels and tyres specialist submitted an itemised estimate for the replacement. The estimate reconciled with the catalogue and the visible damage, and the claim was paid as estimated.",
+      "image": {
+        "image_id": "archive_069",
+        "path": "data/raw/images/damaged/archive_069.jpg",
+        "sha256": "f4595e2ff543519a1d7deed9da242056ca4db11b533c2e27a2669ab8c3f83cec",
+        "width": 1000,
+        "height": 667,
+        "damage_class": "tire flat",
+        "bounding_boxes": [
+          {
+            "label": "tire flat",
+            "bbox": [
+              228.1,
+              58.3,
+              622.45,
+              546.05
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "claim_id": "HCL-2026-0071",
+      "policy_id": "POL-CASCO-STD-108",
+      "shop_id": "SHOP-BUC-04",
+      "incident_date": "2026-03-09",
+      "outcome": "settled",
+      "flags": [],
+      "incident_summary": "Collision in which the wheel struck a kerb. The Hyundai i30 sustained a flat tyre as a consequence of the impact. A wheels and tyres specialist submitted an itemised estimate for a replacement tyre and wheel fitting. The estimate reconciled with the catalogue and the visible damage, and the claim was paid as estimated.",
+      "image": {
+        "image_id": "archive_070",
+        "path": "data/raw/images/damaged/archive_070.jpg",
+        "sha256": "6ee80e0bfa05f4dfd9b586504425c4b3d5106c3b3898ed307f295b1996883482",
+        "width": 1000,
+        "height": 664,
+        "damage_class": "tire flat",
+        "bounding_boxes": [
+          {
+            "label": "tire flat",
+            "bbox": [
+              107.15,
+              0.0,
+              748.69,
+              576.22
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "claim_id": "HCL-2026-0072",
+      "policy_id": "POL-CASCO-STD-109",
+      "shop_id": "SHOP-BUC-05",
+      "incident_date": "2026-04-15",
+      "outcome": "settled",
+      "flags": [],
+      "incident_summary": "Impact with road debris during a collision. The Opel Astra sustained tyre damage as a consequence of the insured impact; a wheels and tyres specialist submitted an itemised estimate for the replacement. The estimate reconciled with the catalogue and the visible damage, and the claim was paid as estimated.",
+      "image": {
+        "image_id": "archive_071",
+        "path": "data/raw/images/damaged/archive_071.jpg",
+        "sha256": "983c52cd480d877d9763fb1f4855775708c1342293bd726369715ece979a3dd5",
+        "width": 1000,
+        "height": 667,
+        "damage_class": "tire flat",
+        "bounding_boxes": [
+          {
+            "label": "tire flat",
+            "bbox": [
+              388.57,
+              211.33,
+              275.51,
+              388.47
+            ]
+          },
+          {
+            "label": "tire flat",
+            "bbox": [
+              822.04,
+              395.0,
+              64.29,
+              97.2
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "claim_id": "HCL-2026-0073",
+      "policy_id": "POL-CASCO-STD-110",
+      "shop_id": "SHOP-BUC-04",
+      "incident_date": "2026-05-22",
+      "outcome": "denied",
+      "flags": [
+        "catalogue_rate_breach"
+      ],
+      "incident_summary": "Collision in which the wheel struck a kerb. The Nissan Qashqai sustained a flat tyre as a consequence of the impact. A wheels and tyres specialist submitted an itemised estimate for a replacement tyre and wheel fitting. The claim was denied for a repeated catalogue-rate breach and referred under Art. 9.3.",
+      "image": {
+        "image_id": "archive_072",
+        "path": "data/raw/images/damaged/archive_072.jpg",
+        "sha256": "8f3e172c6a279708b88569316f727fd7efd095f78f9855f396a5a9c0b9880ef7",
+        "width": 1000,
+        "height": 679,
+        "damage_class": "tire flat",
+        "bounding_boxes": [
+          {
+            "label": "tire flat",
+            "bbox": [
+              196.88,
+              130.68,
+              589.08,
+              490.21
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "claim_id": "HCL-2026-0074",
+      "policy_id": "POL-CASCO-STD-111",
+      "shop_id": "SHOP-CT-01",
+      "incident_date": "2026-06-28",
+      "outcome": "settled",
+      "flags": [],
+      "incident_summary": "Impact with road debris during a collision. The Fiat 500 sustained tyre damage as a consequence of the insured impact; a wheels and tyres specialist submitted an itemised estimate for the replacement. The estimate reconciled with the catalogue and the visible damage, and the claim was paid as estimated.",
+      "image": {
+        "image_id": "archive_073",
+        "path": "data/raw/images/damaged/archive_073.jpg",
+        "sha256": "501d389fa718a430e5bcb05c92c5bc1098a3208897302743708a7955a6815a9e",
+        "width": 1000,
+        "height": 709,
+        "damage_class": "tire flat",
+        "bounding_boxes": [
+          {
+            "label": "tire flat",
+            "bbox": [
+              179.46,
+              52.38,
+              662.16,
+              609.55
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "claim_id": "HCL-2026-0075",
+      "policy_id": "POL-CASCO-STD-112",
+      "shop_id": "SHOP-IS-01",
+      "incident_date": "2026-02-04",
+      "outcome": "settled",
+      "flags": [],
+      "incident_summary": "A falling object in a storm damaged a tyre of the parked Ford Fiesta. A wheels and tyres specialist submitted an itemised estimate for a replacement tyre and wheel fitting. The estimate reconciled with the catalogue and the visible damage, and the claim was paid as estimated.",
+      "image": {
+        "image_id": "archive_074",
+        "path": "data/raw/images/damaged/archive_074.jpg",
+        "sha256": "5255695c340f2c44001b811bda13a077cba26886f7894c5730d1026c0e631ff1",
+        "width": 1000,
+        "height": 561,
+        "damage_class": "tire flat",
+        "bounding_boxes": [
+          {
+            "label": "tire flat",
+            "bbox": [
+              361.95,
+              74.89,
+              446.74,
+              371.45
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "claim_id": "HCL-2026-0076",
+      "policy_id": "POL-CASCO-STD-113",
+      "shop_id": "SHOP-BUC-03",
+      "incident_date": "2026-03-13",
+      "outcome": "settled",
+      "flags": [],
+      "incident_summary": "Collision with a post in a car park. The Volkswagen Passat sustained a broken lamp; an authorised lighting specialist submitted an itemised estimate for replacing the broken unit. The estimate reconciled with the catalogue and the visible damage, and the claim was paid as estimated.",
+      "image": {
+        "image_id": "archive_075",
+        "path": "data/raw/images/damaged/archive_075.jpg",
+        "sha256": "1a85cb1d13e0ec8b70e62f31eeb3b3e40f1ac3b8c35b8f640b69464ea8f342d8",
+        "width": 1000,
+        "height": 668,
+        "damage_class": "lamp broken",
+        "bounding_boxes": [
+          {
+            "label": "lamp broken",
+            "bbox": [
+              226.65,
+              0.0,
+              596.61,
+              621.51
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "claim_id": "HCL-2026-0077",
+      "policy_id": "POL-CASCO-PRM-101",
+      "shop_id": "SHOP-BUC-05",
+      "incident_date": "2026-04-19",
+      "outcome": "settled",
+      "flags": [],
+      "incident_summary": "Rear-end collision at a traffic light. The Audi A4 sustained a broken lamp. A constatare amiabilă was signed and a lighting specialist submitted an itemised estimate for replacing and aiming the lamp unit. The estimate reconciled with the catalogue and the visible damage, and the claim was paid as estimated.",
+      "image": {
+        "image_id": "archive_076",
+        "path": "data/raw/images/damaged/archive_076.jpg",
+        "sha256": "ed8908e0d3a6b01e74ca51a570f7fb7b49a3b311bd95008d12419c6d4dad8a2d",
+        "width": 1000,
+        "height": 750,
+        "damage_class": "lamp broken",
+        "bounding_boxes": [
+          {
+            "label": "lamp broken",
+            "bbox": [
+              0.0,
+              0.0,
+              1000.0,
+              743.13
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "claim_id": "HCL-2026-0078",
+      "policy_id": "POL-CASCO-PRM-102",
+      "shop_id": "SHOP-BUC-03",
+      "incident_date": "2026-05-26",
+      "outcome": "adjusted",
+      "flags": [
+        "inflated_labour_hours"
+      ],
+      "incident_summary": "Collision with a post in a car park. The Volvo XC60 sustained a broken lamp; an authorised lighting specialist submitted an itemised estimate for replacing the broken unit. The adjuster reduced the billed labour hours to the catalogue standard before payment.",
+      "image": {
+        "image_id": "archive_077",
+        "path": "data/raw/images/damaged/archive_077.jpg",
+        "sha256": "0a241a48f94fedc8adcf98111dcdd1ab67a47b4e66d1bba34c5a8194ca4f209f",
+        "width": 1000,
+        "height": 667,
+        "damage_class": "lamp broken",
+        "bounding_boxes": [
+          {
+            "label": "lamp broken",
+            "bbox": [
+              163.49,
+              36.69,
+              680.26,
+              505.75
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "claim_id": "HCL-2026-0079",
+      "policy_id": "POL-CASCO-PRM-103",
+      "shop_id": "SHOP-BUC-07",
+      "incident_date": "2026-01-02",
+      "outcome": "settled",
+      "flags": [],
+      "incident_summary": "Rear-end collision at a traffic light. The Mercedes-Benz C-Class sustained a broken lamp. A constatare amiabilă was signed and a lighting specialist submitted an itemised estimate for replacing and aiming the lamp unit. The estimate reconciled with the catalogue and the visible damage, and the claim was paid as estimated.",
+      "image": {
+        "image_id": "archive_078",
+        "path": "data/raw/images/damaged/archive_078.jpg",
+        "sha256": "fca6af9e0b37300933583c8f8156f5caff93bfc8e01aa25e45de44d78a13a0a3",
+        "width": 1000,
+        "height": 667,
+        "damage_class": "lamp broken",
+        "bounding_boxes": [
+          {
+            "label": "lamp broken",
+            "bbox": [
+              14.64,
+              203.76,
+              745.34,
+              307.78
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "claim_id": "HCL-2026-0080",
+      "policy_id": "POL-CASCO-PRM-104",
+      "shop_id": "SHOP-TM-01",
+      "incident_date": "2026-02-08",
+      "outcome": "settled",
+      "flags": [],
+      "incident_summary": "Collision with a post in a car park. The Seat Leon sustained a broken lamp; an authorised lighting specialist submitted an itemised estimate for replacing the broken unit. The estimate reconciled with the catalogue and the visible damage, and the claim was paid as estimated.",
+      "image": {
+        "image_id": "archive_079",
+        "path": "data/raw/images/damaged/archive_079.jpg",
+        "sha256": "fc644719978b386dd1167d20f04f0c5c5eb9b047d26b6780f68a2640ded1cbcc",
+        "width": 1000,
+        "height": 666,
+        "damage_class": "lamp broken",
+        "bounding_boxes": [
+          {
+            "label": "lamp broken",
+            "bbox": [
+              426.99,
+              260.12,
+              144.61,
+              108.98
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "claim_id": "HCL-2026-0081",
+      "policy_id": "POL-CASCO-PRM-105",
+      "shop_id": "SHOP-BUC-03",
+      "incident_date": "2026-03-17",
+      "outcome": "settled",
+      "flags": [],
+      "incident_summary": "Rear-end collision at a traffic light. The Citroën C3 sustained a broken lamp. A constatare amiabilă was signed and a lighting specialist submitted an itemised estimate for replacing and aiming the lamp unit. The estimate reconciled with the catalogue and the visible damage, and the claim was paid as estimated.",
+      "image": {
+        "image_id": "archive_080",
+        "path": "data/raw/images/damaged/archive_080.jpg",
+        "sha256": "786b9657cd2568bff4f185bb42d4ca1c66f54fc18c5c8e4cb37c8301ce6f7b23",
+        "width": 1000,
+        "height": 667,
+        "damage_class": "lamp broken",
+        "bounding_boxes": [
+          {
+            "label": "lamp broken",
+            "bbox": [
+              0.0,
+              23.17,
+              883.09,
+              643.83
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "claim_id": "HCL-2026-0082",
+      "policy_id": "POL-CASCO-PRM-106",
+      "shop_id": "SHOP-BUC-05",
+      "incident_date": "2026-02-08",
+      "outcome": "settled",
+      "flags": [],
+      "incident_summary": "Collision with a post in a car park. The Škoda Fabia sustained a broken lamp; an authorised lighting specialist submitted an itemised estimate for replacing the broken unit. The estimate reconciled with the catalogue and the visible damage, and the claim was paid as estimated.",
+      "image": {
+        "image_id": "archive_081",
+        "path": "data/raw/images/damaged/archive_081.jpg",
+        "sha256": "2075b9cba0bc0422ae5045fae99212d8754084fa5fc1a0b472eedaa38db5d4b3",
+        "width": 1000,
+        "height": 667,
+        "damage_class": "lamp broken",
+        "bounding_boxes": [
+          {
+            "label": "lamp broken",
+            "bbox": [
+              230.09,
+              138.87,
+              634.09,
+              440.53
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "claim_id": "HCL-2026-0083",
+      "policy_id": "POL-CASCO-STD-101",
+      "shop_id": "SHOP-BUC-03",
+      "incident_date": "2026-05-30",
+      "outcome": "adjusted",
+      "flags": [
+        "unrelated_line_items"
+      ],
+      "incident_summary": "Rear-end collision at a traffic light. The Dacia Duster sustained a broken lamp. A constatare amiabilă was signed and a lighting specialist submitted an itemised estimate for replacing and aiming the lamp unit. The adjuster struck line items unrelated to the visible damage and settled the claim at catalogue rates.",
+      "image": {
+        "image_id": "archive_082",
+        "path": "data/raw/images/damaged/archive_082.jpg",
+        "sha256": "a1ef09505b15264b08d153877e058ab0038a49c6de64b2f0a794cfbfcfeb77d6",
+        "width": 1000,
+        "height": 667,
+        "damage_class": "lamp broken",
+        "bounding_boxes": [
+          {
+            "label": "lamp broken",
+            "bbox": [
+              572.04,
+              58.07,
+              427.96,
+              563.44
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "claim_id": "HCL-2026-0084",
+      "policy_id": "POL-CASCO-STD-102",
+      "shop_id": "SHOP-BUC-07",
+      "incident_date": "2026-01-06",
+      "outcome": "settled",
+      "flags": [],
+      "incident_summary": "Collision with a post in a car park. The Volkswagen Golf sustained a broken lamp; an authorised lighting specialist submitted an itemised estimate for replacing the broken unit. The estimate reconciled with the catalogue and the visible damage, and the claim was paid as estimated.",
+      "image": {
+        "image_id": "archive_083",
+        "path": "data/raw/images/damaged/archive_083.jpg",
+        "sha256": "2bf4a52b58967b30cd256c3b62d1af87769c44d843a587cb0ae0a72ead12930a",
+        "width": 750,
+        "height": 1000,
+        "damage_class": "lamp broken",
+        "bounding_boxes": [
+          {
+            "label": "lamp broken",
+            "bbox": [
+              163.84,
+              165.03,
+              424.55,
+              817.03
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "claim_id": "HCL-2026-0085",
+      "policy_id": "POL-CASCO-STD-103",
+      "shop_id": "SHOP-TM-01",
+      "incident_date": "2026-02-12",
+      "outcome": "settled",
+      "flags": [],
+      "incident_summary": "Rear-end collision at a traffic light. The Škoda Octavia sustained a broken lamp. A constatare amiabilă was signed and a lighting specialist submitted an itemised estimate for replacing and aiming the lamp unit. The estimate reconciled with the catalogue and the visible damage, and the claim was paid as estimated.",
+      "image": {
+        "image_id": "archive_084",
+        "path": "data/raw/images/damaged/archive_084.jpg",
+        "sha256": "4aaa58ad3176899bca974e182e8852454f6828284d775ca7a4bddeb37dfe8349",
+        "width": 1000,
+        "height": 667,
+        "damage_class": "lamp broken",
+        "bounding_boxes": [
+          {
+            "label": "lamp broken",
+            "bbox": [
+              316.19,
+              227.97,
+              683.81,
+              411.61
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "claim_id": "HCL-2026-0086",
+      "policy_id": "POL-CASCO-STD-104",
+      "shop_id": "SHOP-BUC-03",
+      "incident_date": "2026-03-21",
+      "outcome": "settled",
+      "flags": [],
+      "incident_summary": "Collision with a post in a car park. The Ford Focus sustained a broken lamp; an authorised lighting specialist submitted an itemised estimate for replacing the broken unit. The estimate reconciled with the catalogue and the visible damage, and the claim was paid as estimated.",
+      "image": {
+        "image_id": "archive_085",
+        "path": "data/raw/images/damaged/archive_085.jpg",
+        "sha256": "4496cbe470c9f4c7499ed96c8a0e2079be1c8456e8b5bfd45054143969fe31bc",
+        "width": 1000,
+        "height": 614,
+        "damage_class": "lamp broken",
+        "bounding_boxes": [
+          {
+            "label": "lamp broken",
+            "bbox": [
+              0.0,
+              86.58,
+              792.99,
+              332.3
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "claim_id": "HCL-2026-0087",
+      "policy_id": "POL-CASCO-STD-105",
+      "shop_id": "SHOP-BUC-05",
+      "incident_date": "2026-04-27",
+      "outcome": "settled",
+      "flags": [],
+      "incident_summary": "Rear-end collision at a traffic light. The Toyota Corolla sustained a broken lamp. A constatare amiabilă was signed and a lighting specialist submitted an itemised estimate for replacing and aiming the lamp unit. The estimate reconciled with the catalogue and the visible damage, and the claim was paid as estimated.",
+      "image": {
+        "image_id": "archive_086",
+        "path": "data/raw/images/damaged/archive_086.jpg",
+        "sha256": "e8a66430bc33f3b3a7ef075ea8609f4307a51227d095b190c2c6fffb8e759a6d",
+        "width": 1000,
+        "height": 667,
+        "damage_class": "lamp broken",
+        "bounding_boxes": [
+          {
+            "label": "lamp broken",
+            "bbox": [
+              76.11,
+              72.66,
+              797.8,
+              483.2
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "claim_id": "HCL-2026-0088",
+      "policy_id": "POL-CASCO-STD-106",
+      "shop_id": "SHOP-BUC-03",
+      "incident_date": "2026-06-03",
+      "outcome": "denied",
+      "flags": [
+        "catalogue_rate_breach"
+      ],
+      "incident_summary": "Collision with a post in a car park. The Renault Clio sustained a broken lamp; an authorised lighting specialist submitted an itemised estimate for replacing the broken unit. The claim was denied for a repeated catalogue-rate breach and referred under Art. 9.3.",
+      "image": {
+        "image_id": "archive_087",
+        "path": "data/raw/images/damaged/archive_087.jpg",
+        "sha256": "593a0037e3ef4431f343746efddfa6f4407468f3275ed5ac4e236f4ca619963a",
+        "width": 1000,
+        "height": 750,
+        "damage_class": "lamp broken",
+        "bounding_boxes": [
+          {
+            "label": "lamp broken",
+            "bbox": [
+              202.07,
+              182.83,
+              732.33,
+              481.0
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "claim_id": "HCL-2026-0089",
+      "policy_id": "POL-CASCO-STD-107",
+      "shop_id": "SHOP-BUC-07",
+      "incident_date": "2026-01-10",
+      "outcome": "settled",
+      "flags": [],
+      "incident_summary": "Rear-end collision at a traffic light. The Peugeot 308 sustained a broken lamp. A constatare amiabilă was signed and a lighting specialist submitted an itemised estimate for replacing and aiming the lamp unit. The estimate reconciled with the catalogue and the visible damage, and the claim was paid as estimated.",
+      "image": {
+        "image_id": "archive_088",
+        "path": "data/raw/images/damaged/archive_088.jpg",
+        "sha256": "b09926132a8a92b70af1ab99c495d6dbfca207280c02ae91256e97162aab048a",
+        "width": 1000,
+        "height": 636,
+        "damage_class": "lamp broken",
+        "bounding_boxes": [
+          {
+            "label": "lamp broken",
+            "bbox": [
+              0.0,
+              97.71,
+              1000.0,
+              512.83
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "claim_id": "HCL-2026-0090",
+      "policy_id": "POL-CASCO-STD-108",
+      "shop_id": "SHOP-TM-01",
+      "incident_date": "2026-02-16",
+      "outcome": "settled",
+      "flags": [],
+      "incident_summary": "Collision with a post in a car park. The Hyundai i30 sustained a broken lamp; an authorised lighting specialist submitted an itemised estimate for replacing the broken unit. The estimate reconciled with the catalogue and the visible damage, and the claim was paid as estimated.",
+      "image": {
+        "image_id": "archive_089",
+        "path": "data/raw/images/damaged/archive_089.jpg",
+        "sha256": "55399b48d32323b54810c014642cb8f987d75f5dfd6969acf185cf48759c1c56",
+        "width": 1000,
+        "height": 667,
+        "damage_class": "lamp broken",
+        "bounding_boxes": [
+          {
+            "label": "lamp broken",
+            "bbox": [
+              165.02,
+              77.65,
+              592.19,
+              323.01
+            ]
+          }
+        ]
+      }
+    }
+  ]
+}

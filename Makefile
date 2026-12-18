@@ -19,6 +19,7 @@ help:
 	@echo "  make weasyprint      Render a tiny test PDF to confirm WeasyPrint works"
 	@echo "  make sample-images   Run data/scripts/sample_images.py (Phase 0 Step 2)"
 	@echo "  make policies        Run data/scripts/generate_policies.py (Step 3)"
+	@echo "  make seed-db         Run data/scripts/generate_seed_data.py (Step 4)"
 	@echo "  make claims          Run data/scripts/generate_claims.py (Step 5)"
 	@echo "  make validate        Run data/scripts/validate_dataset.py (Step 6)"
 	@echo "  make test            Run pytest"
@@ -42,6 +43,10 @@ sample-images:
 .PHONY: policies
 policies:
 	$(RUN) data/scripts/generate_policies.py
+
+.PHONY: seed-db
+seed-db:
+	$(RUN) data/scripts/generate_seed_data.py
 
 .PHONY: claims
 claims:
