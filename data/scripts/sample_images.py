@@ -1,19 +1,38 @@
 #!/usr/bin/env python3
 """Phase 0 - Step 2: download & stratify the image corpus.
 
-Source of damaged images
-------------------------
-Hugging Face mirror ``gigwegbe/damaged-car-dataset-annotated`` (CarDD-style,
-6 classes: dent, scratch, crack, glass shatter, tire flat, lamp broken).
-Each row carries one ``bbox`` [x, y, w, h] and a ``category_id``.
-Rows are fetched through the datasets-server HTTP API so only the ~360
-candidate images we actually consider are downloaded (no 1.3 GB parquet pull).
+Damaged images (primary source)
+-------------------------------
+``harpreetsahota/CarDD`` on the Hugging Face Hub (FiftyOne export of the
+official CarDD dataset, 2,816 images = CarDD train split).
 
-Source of undamaged images
---------------------------
-``Multimodal-Fatima/StanfordCars_test`` (clean exterior car photos, no damage).
-An explicit exclusion set skips frames that carry large dealer watermarks /
-"SOLD" overlays so the negatives look like believable claim photos.
+The Hugging Face ``datasets`` view exposes only an unlabelled ``image``
+column, but the dataset repo ships a ``samples.json`` (FiftyOne) containing
+per-image ``detections`` (label + normalized [x, y, w, h] bounding box) and
+``segmentations`` (masks) for all six CarDD classes:
+    dent, scratch, crack, glass shatter, tire flat, lamp broken
+
+Download the snapshot once (public, no token):
+
+    uv run --env-file .env hf download harpreetsahota/CarDD \
+        --repo-type dataset --local-dir data/raw/_cache/cardd \
+        --exclude "cardd-overview-lq.gif"
+
+This script reads ``data/raw/_cache/cardd/samples.json`` plus the downloaded
+``data/*.jpg`` files.  For clean ground truth it only samples *single-class*
+images (1,732 of the 2,816), 20 per class: 15 archive + 5 eval.
+
+Other CarDD mirrors (for reference)
+-----------------------------------
+* ``shawnmichael/CarDD`` - full 4,000 images (train 2,816 / val 810 /
+  test 374) with COCO ``instances_*2017.json`` + YOLO labels, Apache-2.0 tag.
+* ``harpreetsahota/CarDD`` covers only the 70.4% train split of CarDD.
+
+Undamaged images (negatives)
+----------------------------
+``Multimodal-Fatima/StanfordCars_test`` (clean exterior car photos, no
+damage), fetched through the datasets-server HTTP API.  A hand-curated pick
+list excludes overlays/dealer watermarks and images under 600 px.
 
 Outputs
 -------
@@ -27,10 +46,8 @@ data/raw/_review/*_sheet.jpg                       (contact sheets for eyeballin
 
 All images are re-encoded as JPEG with max long edge 1024 px.
 Bounding boxes in the manifest are expressed in the pixel coordinates of the
-*saved* (resized) image.  The manifest also records sha256 and orig dims.
-
-Downloaded raw bytes are cached under data/raw/_cache/ so the script can be
-re-run offline / idempotently.  data/raw/ is git-ignored (licensing).
+*saved* (resized) image; ``detections_json`` lists every annotated box on the
+image.  The manifest also records sha256 and orig dims.
 
 Usage
 -----
@@ -74,15 +91,14 @@ ARCHIVE_PER_CLASS = 15
 EVAL_PER_CLASS = 5
 N_NEGATIVES = 30
 
-DS_SERVER = "https://datasets-server.huggingface.co"
-DAMAGED_DS = "gigwegbe/damaged-car-dataset-annotated"
-UNDAMAGED_DS = "Multimodal-Fatima/StanfordCars_test"
+# Local snapshot of harpreetsahota/CarDD (see module docstring).
+CARDD_DIR = CACHE / "cardd"
+CARDD_SAMPLES = CARDD_DIR / "samples.json"
+CARDD_NAME = "harpreetsahota/CarDD"
 
-# StanfordCars_test windows pulled through datasets-server, and a hand-curated
-# pick list.  Every pick below is a high-resolution (long edge >= 600 px),
-# genuinely undamaged exterior photo with no overlaid dealer/SOLD watermark.
-# (Rows in these windows that were rejected: 104, 109, 126, 128, 133, 136,
-#  145, 148, 157, 2001, 2002, 2009, 2013, 2022, 2035 - overlays / low-res.)
+# Undamaged images: datasets-server windows + curated high-res, clean picks.
+DS_SERVER = "https://datasets-server.huggingface.co"
+UNDAMAGED_DS = "Multimodal-Fatima/StanfordCars_test"
 STANFORD_WINDOWS = [(100, 60), (2000, 40)]
 STANFORD_PICK = [
     100, 102, 106, 107, 108, 112, 114, 115, 117, 118,
@@ -90,19 +106,23 @@ STANFORD_PICK = [
     142, 147, 151, 153, 155, 158, 159, 2000, 2003, 2010,
 ]
 
-# Which eval image gets the blur/darken quality-gate treatment, and which
-# archive image is recycled into the duplicate-fraud edge case.
-BLUR_SOURCE_IDX = 29   # last eval image (lamp broken bucket)
-RECYCLE_SOURCE_IDX = 0  # first archive image (dent bucket)
+# Manual visual-QA exclusions (CarDD source filepaths).  eval_029 originally
+# came from data/001388.jpg, which is annotated only "lamp broken" but also
+# visibly shows a crack; swapped out during the human review pass.
+CURATED_EXCLUDE = {"data/001388.jpg"}
+
+# Derived edge cases: which eval image gets blur/darken, which archive image is
+# recycled byte-for-byte.
+BLUR_SOURCE_IDX = 29
+RECYCLE_SOURCE_IDX = 0
 
 UA = {"User-Agent": "autoaudit-genai-claims/0.1 (Phase 0 image sampling)"}
 
 
 # --------------------------------------------------------------------------- #
-# HTTP helpers (cached, retried)
+# HTTP helpers (cached, retried) - only used for the Stanford negatives
 # --------------------------------------------------------------------------- #
 def http_get(url: str, dst: Path | None = None, *, timeout: int = 90, retries: int = 5) -> bytes:
-    """GET url with cache-on-disk. If dst exists and is non-empty, reuse it."""
     if dst is not None and dst.exists() and dst.stat().st_size > 0:
         return dst.read_bytes()
     last_err: Exception | None = None
@@ -132,25 +152,6 @@ def cached_json(url: str, dst: Path) -> dict:
     return json.loads(data)
 
 
-def filter_rows(category: str) -> list[dict]:
-    """Return all dataset rows (up to server cap) for one damage class."""
-    slug = category.replace(" ", "_")
-    cache_file = CACHE / "gigwegbe" / f"rows_{slug}.json"
-    if cache_file.exists():
-        d = json.loads(cache_file.read_text())
-        if d.get("rows"):
-            return d["rows"]
-    where = urllib.parse.quote(f'"category_id"=\'{category}\'')
-    url = (
-        f"{DS_SERVER}/filter?dataset={urllib.parse.quote(DAMAGED_DS, safe='')}"
-        f"&config=default&split=train&where={where}&limit=100"
-    )
-    d = cached_json(url, cache_file)
-    if "error" in d:
-        raise RuntimeError(f"datasets-server error for {category}: {d}")
-    return d["rows"]
-
-
 # --------------------------------------------------------------------------- #
 # Image helpers
 # --------------------------------------------------------------------------- #
@@ -170,8 +171,7 @@ def resize_to_edge(im: Image.Image, max_edge: int = MAX_EDGE) -> Image.Image:
     scale = max_edge / max(w, h)
     if scale >= 1.0:
         return im.copy()
-    new_size = (max(1, round(w * scale)), max(1, round(h * scale)))
-    return im.resize(new_size, Image.Resampling.LANCZOS)
+    return im.resize((max(1, round(w * scale)), max(1, round(h * scale))), Image.Resampling.LANCZOS)
 
 
 def save_jpeg(im: Image.Image, dst: Path) -> None:
@@ -180,7 +180,6 @@ def save_jpeg(im: Image.Image, dst: Path) -> None:
 
 
 def contact_sheet(items: list[tuple[str, Path, str]], dst: Path, cols: int = 6) -> None:
-    """items: (label, path, sublabel). Writes a grid JPEG for quick eyeballing."""
     if not items:
         return
     tw, th = 300, 230
@@ -202,127 +201,129 @@ def contact_sheet(items: list[tuple[str, Path, str]], dst: Path, cols: int = 6) 
 
 
 # --------------------------------------------------------------------------- #
-# Sampling
+# Damaged images from CarDD (local snapshot)
 # --------------------------------------------------------------------------- #
+def _car_detections(sample: dict) -> list[dict]:
+    return list((sample.get("detections") or {}).get("detections") or [])
+
+
+def _scaled_detections(dets: list[dict], orig_w: int, orig_h: int, saved_w: int, saved_h: int) -> list[dict]:
+    """Normalized CarDD boxes -> pixel boxes in saved-image coordinates."""
+    sx, sy = saved_w / orig_w, saved_h / orig_h
+    out = []
+    for d in dets:
+        x, y, w, h = d["bounding_box"]  # normalized [x, y, w, h], top-left origin
+        out.append(
+            {
+                "label": d["label"],
+                "bbox": [
+                    round(x * saved_w, 2),
+                    round(y * saved_h, 2),
+                    round(w * saved_w, 2),
+                    round(h * saved_h, 2),
+                ],
+            }
+        )
+    out.sort(key=lambda a: (-(a["bbox"][2] * a["bbox"][3]), a["label"]))
+    return out
+
+
 def collect_damaged() -> list[dict]:
-    """Stratified sampling: 20 unique images per class (15 archive + 5 eval).
+    if not CARDD_SAMPLES.exists():
+        raise SystemExit(
+            f"Missing CarDD snapshot at {CARDD_SAMPLES}.\n"
+            "Download it first:\n"
+            "  uv run --env-file .env hf download harpreetsahota/CarDD "
+            f"--repo-type dataset --local-dir {CARDD_DIR} "
+            '--exclude "cardd-overview-lq.gif"'
+        )
+    samples = json.loads(CARDD_SAMPLES.read_text())["samples"]
+    print(f"[cardd] loaded {len(samples)} samples from {CARDD_SAMPLES.relative_to(ROOT)}")
 
-    Prioritises scarce classes first so they are not starved by cross-class
-    duplicate hashes (a handful of CarDD images appear under two classes).
-    """
+    # Keep single-class images only: clean ground truth for eval + archive.
+    by_class: dict[str, list[dict]] = {c: [] for c in CLASSES}
+    single_total = 0
+    for s in samples:
+        dets = _car_detections(s)
+        labels = {d["label"] for d in dets}
+        if len(labels) != 1:
+            continue
+        cls = next(iter(labels))
+        if cls not in by_class or not dets:
+            continue
+        by_class[cls].append(s)
+        single_total += 1
+    print(f"[cardd] single-class images: {single_total} "
+          + " ".join(f"{c}={len(by_class[c])}" for c in CLASSES))
+
     rng = random.Random(SEED)
-    # scarcity order based on dataset counts: tire flat 62 < glass 135 < lamp 141 < crack 177 < dent 501 < scratch 728
-    scarcity_order = ["tire flat", "glass shatter", "lamp broken", "crack", "dent", "scratch"]
-
-    rows_by_class: dict[str, list[dict]] = {}
-    for cls in scarcity_order:
-        rows = filter_rows(cls)
-        rows = sorted(rows, key=lambda r: r["row_idx"])
-        rng.shuffle(rows)
-        rows_by_class[cls] = rows
-        print(f"[gigwegbe] {cls}: {len(rows)} candidate rows fetched")
-
-    seen_hashes: set[str] = set()
-    per_class: dict[str, list[dict]] = {c: [] for c in CLASSES}
-
-    for cls in scarcity_order:
-        need = ARCHIVE_PER_CLASS + EVAL_PER_CLASS
-        for r in rows_by_class[cls]:
-            if len(per_class[cls]) >= need:
-                break
-            row_idx = r["row_idx"]
-            img_meta = r["row"]["image"]
-            src_url = img_meta["src"]
-            slug = cls.replace(" ", "_")
-            raw_path = CACHE / "gigwegbe" / f"img_{slug}_{row_idx}.bin"
-            try:
-                data = http_get(src_url, raw_path)
-            except Exception as exc:  # noqa: BLE001
-                print(f"  skip row {row_idx} ({cls}): {exc}", file=sys.stderr)
-                continue
-            digest = sha256_bytes(data)
-            if digest in seen_hashes:
-                continue
-            try:
-                im = load_rgb(data)
-            except Exception as exc:  # noqa: BLE001
-                print(f"  unreadable row {row_idx} ({cls}): {exc}", file=sys.stderr)
-                continue
-            seen_hashes.add(digest)
-            served_w = img_meta.get("width") or im.width
-            served_h = img_meta.get("height") or im.height
-            bbox = r["row"].get("bbox") or [None, None, None, None]
-            per_class[cls].append(
-                {
-                    "source_row_idx": row_idx,
-                    "class": cls,
-                    "data": data,
-                    "im": im,
-                    "sha256_orig": digest,
-                    "served_w": served_w,
-                    "served_h": served_h,
-                    "bbox_served": [float(bbox[0]), float(bbox[1]), float(bbox[2]), float(bbox[3])],
-                }
-            )
-        got = len(per_class[cls])
-        print(f"[gigwegbe] {cls}: accepted {got}/{need} unique images")
-        if got < need:
-            raise RuntimeError(f"not enough unique images for class {cls}: {got} < {need}")
-
-    # Assign split deterministically per class (in canonical CLASSES order).
     records: list[dict] = []
     archive_i = 0
     eval_i = 0
     for cls in CLASSES:
-        pool = per_class[cls]
+        pool = sorted(by_class[cls], key=lambda s: (s.get("coco_id") or 0, s["filepath"]))
+        need = ARCHIVE_PER_CLASS + EVAL_PER_CLASS
+        if len(pool) < need:
+            raise RuntimeError(f"not enough single-class CarDD images for {cls}: {len(pool)} < {need}")
         rng.shuffle(pool)
-        archive_pool = pool[:ARCHIVE_PER_CLASS]
-        eval_pool = pool[ARCHIVE_PER_CLASS:ARCHIVE_PER_CLASS + EVAL_PER_CLASS]
+        chosen = pool[:need]
+        eval_pool, archive_pool = chosen[:EVAL_PER_CLASS], chosen[EVAL_PER_CLASS:]
 
-        for item in archive_pool:
+        # Replace curated exclusions inside the eval pick with the next unused
+        # same-class candidates (never reshuffling the accepted picks).
+        excluded = [s for s in eval_pool if s["filepath"] in CURATED_EXCLUDE]
+        if excluded:
+            eval_pool = [s for s in eval_pool if s["filepath"] not in CURATED_EXCLUDE]
+            extras = [s for s in pool[need:] if s["filepath"] not in CURATED_EXCLUDE]
+            if len(extras) < len(excluded):
+                raise RuntimeError(f"no spare CarDD candidates left for {cls} to replace curated exclusions")
+            eval_pool.extend(extras[: len(excluded)])
+            print(f"[cardd] {cls}: replaced {len(excluded)} curated exclusion(s): "
+                  + ", ".join(s["filepath"] for s in excluded))
+
+        for sample in archive_pool:
             image_id = f"archive_{archive_i:03d}"
-            path = ARCHIVE_DIR / f"{image_id}.jpg"
-            rec = write_image(item, image_id, "archive", path)
-            records.append(rec)
+            records.append(write_car_sample(sample, image_id, "archive", ARCHIVE_DIR / f"{image_id}.jpg"))
             archive_i += 1
-        for item in eval_pool:
+        for sample in eval_pool:
             image_id = f"eval_{eval_i:03d}"
-            path = EVAL_DIR / f"{image_id}.jpg"
-            rec = write_image(item, image_id, "eval", path)
-            records.append(rec)
+            records.append(write_car_sample(sample, image_id, "eval", EVAL_DIR / f"{image_id}.jpg"))
             eval_i += 1
+        print(f"[cardd] {cls}: took {len(chosen)} ({len(eval_pool)} eval, {len(archive_pool)} archive)")
 
     return records
 
 
-def write_image(item: dict, image_id: str, split: str, path: Path) -> dict:
-    im: Image.Image = item["im"]
+def write_car_sample(sample: dict, image_id: str, split: str, path: Path) -> dict:
+    src_path = CARDD_DIR / sample["filepath"]
+    if not src_path.exists():
+        raise SystemExit(f"Missing CarDD image {src_path}; re-run the hf download command.")
+    im = load_rgb(src_path.read_bytes())
+    dets = _car_detections(sample)
+    labels = sorted({d["label"] for d in dets})
     saved = resize_to_edge(im)
     save_jpeg(saved, path)
 
-    # bbox in served coords -> actual raw dims -> saved dims
-    sx = saved.width / item["served_w"]
-    sy = saved.height / item["served_h"]
-    bx, by, bw, bh = item["bbox_served"]
-    # clamp to image bounds before scaling
-    bx = max(0.0, min(bx, item["served_w"]))
-    by = max(0.0, min(by, item["served_h"]))
-    bw = max(0.0, min(bw, item["served_w"] - bx))
-    bh = max(0.0, min(bh, item["served_h"] - by))
-
+    scaled = _scaled_detections(dets, im.width, im.height, saved.width, saved.height)
+    primary = scaled[0]  # largest-area box
+    bx, by, bw, bh = primary["bbox"]
     return {
         "image_id": image_id,
         "split": split,
         "derivation": "source",
-        "damage_class": item["class"],
+        "damage_class": labels[0],
         "path": path.relative_to(ROOT).as_posix(),
-        "source_dataset": DAMAGED_DS,
-        "source_row_idx": item["source_row_idx"],
+        "source_dataset": CARDD_NAME,
+        "source_row_idx": sample.get("coco_id", ""),
+        "source_file": sample["filepath"],
         "derived_from": "",
-        "bbox_x": round(bx * sx, 2),
-        "bbox_y": round(by * sy, 2),
-        "bbox_w": round(bw * sx, 2),
-        "bbox_h": round(bh * sy, 2),
+        "bbox_x": bx,
+        "bbox_y": by,
+        "bbox_w": bw,
+        "bbox_h": bh,
+        "all_classes": "|".join(labels),
+        "num_detections": len(dets),
+        "detections_json": json.dumps(scaled, separators=(",", ":")),
         "orig_width": im.width,
         "orig_height": im.height,
         "width": saved.width,
@@ -331,6 +332,9 @@ def write_image(item: dict, image_id: str, split: str, path: Path) -> dict:
     }
 
 
+# --------------------------------------------------------------------------- #
+# Undamaged images from Stanford Cars (datasets-server)
+# --------------------------------------------------------------------------- #
 def collect_negatives() -> list[dict]:
     rows_by_idx: dict[int, dict] = {}
     for offset, length in STANFORD_WINDOWS:
@@ -377,11 +381,12 @@ def collect_negatives() -> list[dict]:
                 "path": path.relative_to(ROOT).as_posix(),
                 "source_dataset": UNDAMAGED_DS,
                 "source_row_idx": row_idx,
+                "source_file": "",
                 "derived_from": "",
-                "bbox_x": "",
-                "bbox_y": "",
-                "bbox_w": "",
-                "bbox_h": "",
+                "bbox_x": "", "bbox_y": "", "bbox_w": "", "bbox_h": "",
+                "all_classes": "none",
+                "num_detections": 0,
+                "detections_json": "",
                 "orig_width": im.width,
                 "orig_height": im.height,
                 "width": saved.width,
@@ -393,17 +398,18 @@ def collect_negatives() -> list[dict]:
     return records
 
 
+# --------------------------------------------------------------------------- #
+# Derived edge cases
+# --------------------------------------------------------------------------- #
 def make_derived(records: list[dict]) -> list[dict]:
-    """Create the recycled-photo and blurred/darkened quality-gate edge cases."""
     by_id = {r["image_id"]: r for r in records}
     out: list[dict] = []
 
     # 1) recycled photo: byte-identical copy of an archive image
     src = by_id[f"archive_{RECYCLE_SOURCE_IDX:03d}"]
-    src_path = ROOT / src["path"]
     dst = DERIVED_DIR / f"archive_{RECYCLE_SOURCE_IDX:03d}_recycled.jpg"
     dst.parent.mkdir(parents=True, exist_ok=True)
-    dst.write_bytes(src_path.read_bytes())
+    dst.write_bytes((ROOT / src["path"]).read_bytes())
     out.append(
         {
             **src,
@@ -412,15 +418,16 @@ def make_derived(records: list[dict]) -> list[dict]:
             "derivation": "recycled",
             "path": dst.relative_to(ROOT).as_posix(),
             "source_row_idx": "",
+            "source_file": "",
             "derived_from": src["image_id"],
             "bbox_x": "", "bbox_y": "", "bbox_w": "", "bbox_h": "",
+            "detections_json": "",
         }
     )
 
     # 2) blurred + darkened copy of an eval image (CV quality gate)
     src = by_id[f"eval_{BLUR_SOURCE_IDX:03d}"]
-    src_path = ROOT / src["path"]
-    im = Image.open(src_path).convert("RGB")
+    im = Image.open(ROOT / src["path"]).convert("RGB")
     soft = im.filter(ImageFilter.GaussianBlur(radius=9))
     dark = ImageEnhance.Brightness(soft).enhance(0.35)
     dst = DERIVED_DIR / f"eval_{BLUR_SOURCE_IDX:03d}_blurred.jpg"
@@ -433,8 +440,10 @@ def make_derived(records: list[dict]) -> list[dict]:
             "derivation": "blurred_darkened",
             "path": dst.relative_to(ROOT).as_posix(),
             "source_row_idx": "",
+            "source_file": "",
             "derived_from": src["image_id"],
             "bbox_x": "", "bbox_y": "", "bbox_w": "", "bbox_h": "",
+            "detections_json": "",
             "width": dark.width,
             "height": dark.height,
             "sha256": sha256_bytes(dst.read_bytes()),
@@ -448,8 +457,9 @@ def make_derived(records: list[dict]) -> list[dict]:
 # --------------------------------------------------------------------------- #
 FIELDS = [
     "image_id", "split", "derivation", "damage_class", "path",
-    "source_dataset", "source_row_idx", "derived_from",
+    "source_dataset", "source_row_idx", "source_file", "derived_from",
     "bbox_x", "bbox_y", "bbox_w", "bbox_h",
+    "all_classes", "num_detections", "detections_json",
     "orig_width", "orig_height", "width", "height", "sha256",
 ]
 
@@ -462,6 +472,32 @@ def write_manifest(records: list[dict]) -> None:
         w.writeheader()
         for r in records:
             w.writerow({k: r.get(k, "") for k in FIELDS})
+
+
+def bbox_sheet(records: list[dict], dst: Path, cols: int = 6) -> None:
+    """Contact sheet with ground-truth detection boxes drawn on each image."""
+    if not records:
+        return
+    tw, th = 300, 230
+    rows = (len(records) + cols - 1) // cols
+    sheet = Image.new("RGB", (tw * cols, th * rows), "white")
+    draw = ImageDraw.Draw(sheet)
+    for i, r in enumerate(records):
+        x, y = (i % cols) * tw, (i // cols) * th
+        try:
+            im = Image.open(ROOT / r["path"]).convert("RGB")
+            idraw = ImageDraw.Draw(im)
+            for d in json.loads(r["detections_json"]):
+                bx, by, bw, bh = d["bbox"]
+                idraw.rectangle([bx, by, bx + bw, by + bh], outline=(255, 0, 0), width=4)
+            im.thumbnail((tw - 6, th - 34))
+            sheet.paste(im, (x + 3, y + 3))
+        except Exception as exc:  # noqa: BLE001
+            draw.text((x + 5, y + 5), f"ERR {exc}", fill="red")
+        draw.text((x + 4, y + th - 30), f"{r['image_id']} | {r['damage_class']}", fill="black")
+        draw.text((x + 4, y + th - 17), f"{r['width']}x{r['height']}  {r['source_file']}", fill="dimgray")
+    dst.parent.mkdir(parents=True, exist_ok=True)
+    sheet.save(dst, format="JPEG", quality=82)
 
 
 def write_review_sheets(records: list[dict]) -> None:
@@ -479,11 +515,13 @@ def write_review_sheets(records: list[dict]) -> None:
                   REVIEW_DIR / "negative_sheet.jpg")
     contact_sheet([(label(r), ROOT / r["path"], f"{r['width']}x{r['height']}") for r in derived],
                   REVIEW_DIR / "derived_sheet.jpg", cols=2)
-    # Archive sheet is 90 thumbs; make two sheets of 45 for visual spot checks.
     contact_sheet([(label(r), ROOT / r["path"], "") for r in arch[:45]],
                   REVIEW_DIR / "archive_sheet_0.jpg")
     contact_sheet([(label(r), ROOT / r["path"], "") for r in arch[45:]],
                   REVIEW_DIR / "archive_sheet_1.jpg")
+    bbox_sheet(evals, REVIEW_DIR / "eval_bboxes_sheet.jpg")
+    bbox_sheet(arch[:45], REVIEW_DIR / "archive_bboxes_sheet_0.jpg")
+    bbox_sheet(arch[45:], REVIEW_DIR / "archive_bboxes_sheet_1.jpg")
 
 
 def main() -> int:
@@ -494,13 +532,11 @@ def main() -> int:
     damaged = collect_damaged()
     negatives = collect_negatives()
     all_records = damaged + negatives
-    derived = make_derived(all_records)
-    all_records += derived
+    all_records += make_derived(all_records)
 
     write_manifest(all_records)
     write_review_sheets(all_records)
 
-    # ---- summary ----
     from collections import Counter
 
     print("\n=== SUMMARY ===")
@@ -514,7 +550,7 @@ def main() -> int:
         print(f"    {cls:15s} archive={a:2d} eval={e:2d}")
     print(f"  manifest: {MANIFEST.relative_to(ROOT)}")
     print(f"  review sheets: {REVIEW_DIR.relative_to(ROOT)}/")
-    print("  NOTE: derived/recycled sha256 == archive_000 sha256:",
+    print("  derived/recycled sha256 == archive_000 sha256:",
           next(r["sha256"] for r in all_records if r["image_id"].endswith("_recycled"))
           == next(r["sha256"] for r in all_records if r["image_id"] == "archive_000"))
     return 0

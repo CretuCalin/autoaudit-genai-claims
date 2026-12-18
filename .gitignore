@@ -235,6 +235,11 @@ __marimo__/
 # =====================================================================
 data/raw/
 
+# Generated policy PDFs are reproducible artifacts: do not commit them.
+# Regenerate locally and in CI with `make policies` (the generator verifies
+# every document; tests/test_policies.py requires the PDFs to exist).
+data/policies/*.pdf
+
 # Generated intermediate / downloaded artifacts
 data/eval_dataset.json.bak
 *.tmp

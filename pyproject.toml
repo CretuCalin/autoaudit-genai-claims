@@ -20,5 +20,6 @@ package = false
 
 [dependency-groups]
 dev = [
+    "pypdf>=7.4.1",
     "pytest>=9.2.0",
 ]
