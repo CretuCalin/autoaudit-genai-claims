@@ -240,6 +240,9 @@ data/raw/
 # every document; tests/test_policies.py requires the PDFs to exist).
 data/policies/*.pdf
 
+# Generated repair-estimate PDFs (devize) are reproducible artifacts.
+data/estimates/*.pdf
+
 # Generated intermediate / downloaded artifacts
 data/eval_dataset.json.bak
 *.tmp
