@@ -1,0 +1,167 @@
+{
+  "schema_version": "1.0",
+  "insurer": "Asigurări AutoAudit S.A.",
+  "repair_categories": [
+    {
+      "category": "body",
+      "name": "Body repairer",
+      "typical_work": "Bumpers, fenders, doors, quarter panels, hood, tailgate, grille, rocker panels"
+    },
+    {
+      "category": "glazing",
+      "name": "Glazing specialist",
+      "typical_work": "Windshield, rear windshield, side and quarter glass, sealant kits, ADAS camera recalibration where fitted"
+    },
+    {
+      "category": "lighting",
+      "name": "Lighting specialist",
+      "typical_work": "Headlight and taillight assemblies, lenses, LED/bulb modules, aiming and coding"
+    },
+    {
+      "category": "wheels_tyres",
+      "name": "Wheels & tyres specialist",
+      "typical_work": "Tyres, alloy/steel rims, valves, TPMS, balancing"
+    }
+  ],
+  "shops": [
+    {
+      "shop_id": "SHOP-BUC-01",
+      "name": "Caroseria Volt București S.R.L.",
+      "city": "Bucharest",
+      "authorised_categories": [
+        "body"
+      ],
+      "status": "active",
+      "authorised_since": "2019-03-01",
+      "status_note": null
+    },
+    {
+      "shop_id": "SHOP-BUC-02",
+      "name": "GlassTech Fundeni S.R.L.",
+      "city": "Bucharest",
+      "authorised_categories": [
+        "glazing"
+      ],
+      "status": "active",
+      "authorised_since": "2020-06-15",
+      "status_note": null
+    },
+    {
+      "shop_id": "SHOP-BUC-03",
+      "name": "AutoLumen Pipera S.R.L.",
+      "city": "Bucharest",
+      "authorised_categories": [
+        "lighting"
+      ],
+      "status": "active",
+      "authorised_since": "2021-02-01",
+      "status_note": null
+    },
+    {
+      "shop_id": "SHOP-BUC-04",
+      "name": "RotiMax Obor S.R.L.",
+      "city": "Bucharest",
+      "authorised_categories": [
+        "wheels_tyres"
+      ],
+      "status": "active",
+      "authorised_since": "2018-09-10",
+      "status_note": null
+    },
+    {
+      "shop_id": "SHOP-BUC-05",
+      "name": "Multiservice Dâmbovița S.R.L.",
+      "city": "Bucharest",
+      "authorised_categories": [
+        "body",
+        "glazing",
+        "lighting",
+        "wheels_tyres"
+      ],
+      "status": "active",
+      "authorised_since": "2017-05-20",
+      "status_note": null
+    },
+    {
+      "shop_id": "SHOP-BUC-06",
+      "name": "Caroseria Titan Pro S.R.L.",
+      "city": "Bucharest",
+      "authorised_categories": [
+        "body"
+      ],
+      "status": "suspended",
+      "authorised_since": "2016-11-01",
+      "status_note": "Authorisation suspended after repeated catalogue-rate breaches and unrelated line items (Annex B)."
+    },
+    {
+      "shop_id": "SHOP-BUC-07",
+      "name": "AutoBody Bravu S.R.L.",
+      "city": "Bucharest",
+      "authorised_categories": [
+        "body",
+        "lighting"
+      ],
+      "status": "active",
+      "authorised_since": "2021-04-12",
+      "status_note": null
+    },
+    {
+      "shop_id": "SHOP-BV-01",
+      "name": "LuminaAuto Brașov S.R.L.",
+      "city": "Brașov",
+      "authorised_categories": [
+        "lighting"
+      ],
+      "status": "withdrawn",
+      "authorised_since": "2017-08-15",
+      "status_note": "Authorisation withdrawn for failure to retain replaced parts (Annex B)."
+    },
+    {
+      "shop_id": "SHOP-CJ-01",
+      "name": "Caroseria Someș Cluj S.R.L.",
+      "city": "Cluj-Napoca",
+      "authorised_categories": [
+        "body",
+        "glazing"
+      ],
+      "status": "active",
+      "authorised_since": "2019-10-01",
+      "status_note": null
+    },
+    {
+      "shop_id": "SHOP-CT-01",
+      "name": "Caroseria Marina Constanța S.R.L.",
+      "city": "Constanța",
+      "authorised_categories": [
+        "body",
+        "wheels_tyres"
+      ],
+      "status": "active",
+      "authorised_since": "2018-04-02",
+      "status_note": null
+    },
+    {
+      "shop_id": "SHOP-IS-01",
+      "name": "RotiService Copou Iași S.R.L.",
+      "city": "Iași",
+      "authorised_categories": [
+        "wheels_tyres"
+      ],
+      "status": "active",
+      "authorised_since": "2022-03-07",
+      "status_note": null
+    },
+    {
+      "shop_id": "SHOP-TM-01",
+      "name": "GlassPoint Bega Timișoara S.R.L.",
+      "city": "Timișoara",
+      "authorised_categories": [
+        "glazing",
+        "lighting"
+      ],
+      "status": "active",
+      "authorised_since": "2020-01-20",
+      "status_note": null
+    }
+  ]
+}

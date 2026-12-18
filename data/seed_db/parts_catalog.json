@@ -1,0 +1,820 @@
+{
+  "schema_version": "1.0",
+  "catalog_id": "AUTOAUDIT-REFERENCE-CATALOGUE-2026",
+  "currency": "EUR",
+  "effective_date": "2026-01-01",
+  "vat_rate": 0.21,
+  "price_basis": "vat_exclusive",
+  "rate_card": [
+    {
+      "category": "body_repair",
+      "display_name": "Body repair",
+      "hourly_rate_eur": 60
+    },
+    {
+      "category": "refinishing",
+      "display_name": "Refinishing (paint labour)",
+      "hourly_rate_eur": 58
+    },
+    {
+      "category": "glazing",
+      "display_name": "Glazing",
+      "hourly_rate_eur": 66
+    },
+    {
+      "category": "lighting",
+      "display_name": "Lighting",
+      "hourly_rate_eur": 56
+    },
+    {
+      "category": "wheel_service",
+      "display_name": "Wheel and tyre service",
+      "hourly_rate_eur": 48
+    }
+  ],
+  "operations": [
+    {
+      "operation_code": "OP-PANEL-REPAIR",
+      "name": "panel_repair",
+      "display_name": "Panel repair (dent and scratch repair, body filler, sanding)",
+      "rate_category": "body_repair"
+    },
+    {
+      "operation_code": "OP-PANEL-REPLACE",
+      "name": "panel_replace",
+      "display_name": "Panel removal and replacement (including trim transfer and clips)",
+      "rate_category": "body_repair"
+    },
+    {
+      "operation_code": "OP-REFINISH",
+      "name": "refinish",
+      "display_name": "Refinish (primer, base coat, clear coat)",
+      "rate_category": "refinishing"
+    },
+    {
+      "operation_code": "OP-GLASS-REPLACE",
+      "name": "glass_replace",
+      "display_name": "Glass replacement (removal, bonding, curing, leak test, ADAS recalibration)",
+      "rate_category": "glazing"
+    },
+    {
+      "operation_code": "OP-GLASS-REPAIR",
+      "name": "glass_repair",
+      "display_name": "Stone-chip glass repair",
+      "rate_category": "glazing"
+    },
+    {
+      "operation_code": "OP-LAMP-REPLACE",
+      "name": "lamp_replace",
+      "display_name": "Lamp, lens or module replacement with aiming and coding",
+      "rate_category": "lighting"
+    },
+    {
+      "operation_code": "OP-TYRE-FIT",
+      "name": "tyre_fit",
+      "display_name": "Tyre fitting with new valve and balancing",
+      "rate_category": "wheel_service"
+    },
+    {
+      "operation_code": "OP-RIM-REPLACE",
+      "name": "rim_replace",
+      "display_name": "Wheel or rim replacement with fitting, balancing and run-out check",
+      "rate_category": "wheel_service"
+    },
+    {
+      "operation_code": "OP-WHEEL-BALANCE",
+      "name": "wheel_balance",
+      "display_name": "Wheel balancing with weights",
+      "rate_category": "wheel_service"
+    },
+    {
+      "operation_code": "OP-TPMS-SERVICE",
+      "name": "tpms_service",
+      "display_name": "Valve stem or TPMS sensor replacement and programming",
+      "rate_category": "wheel_service"
+    }
+  ],
+  "parts": [
+    {
+      "part_code": "BODY-01",
+      "category": "body",
+      "name": "front_bumper_cover",
+      "display_name": "Front bumper cover",
+      "name_ro": "Bară de protecție față",
+      "aliases": [
+        "front_bumper",
+        "bumper_front",
+        "front_bumper_panel",
+        "bara_fata"
+      ],
+      "item_kind": "part",
+      "oem_price_eur": 480,
+      "aftermarket_price_eur": 260,
+      "flat_price_eur": null,
+      "typical_estimate_line": "Repair or replace, refinish, labour; clips/brackets",
+      "operations": [
+        {
+          "operation_code": "OP-PANEL-REPAIR",
+          "hours": 2.0,
+          "paint_material_eur": null
+        },
+        {
+          "operation_code": "OP-PANEL-REPLACE",
+          "hours": 1.5,
+          "paint_material_eur": null
+        },
+        {
+          "operation_code": "OP-REFINISH",
+          "hours": 2.0,
+          "paint_material_eur": 140
+        }
+      ]
+    },
+    {
+      "part_code": "BODY-02",
+      "category": "body",
+      "name": "rear_bumper_cover",
+      "display_name": "Rear bumper cover",
+      "name_ro": "Bară de protecție spate",
+      "aliases": [
+        "rear_bumper",
+        "bumper_rear",
+        "rear_bumper_panel",
+        "bara_spate"
+      ],
+      "item_kind": "part",
+      "oem_price_eur": 450,
+      "aftermarket_price_eur": 240,
+      "flat_price_eur": null,
+      "typical_estimate_line": "Repair or replace, refinish, labour; clips/brackets",
+      "operations": [
+        {
+          "operation_code": "OP-PANEL-REPAIR",
+          "hours": 2.0,
+          "paint_material_eur": null
+        },
+        {
+          "operation_code": "OP-PANEL-REPLACE",
+          "hours": 1.5,
+          "paint_material_eur": null
+        },
+        {
+          "operation_code": "OP-REFINISH",
+          "hours": 2.0,
+          "paint_material_eur": 140
+        }
+      ]
+    },
+    {
+      "part_code": "BODY-03",
+      "category": "body",
+      "name": "front_fender",
+      "display_name": "Front fender",
+      "name_ro": "Aripă față",
+      "aliases": [
+        "fender_front",
+        "wing_front",
+        "front_wing",
+        "aripa_fata"
+      ],
+      "item_kind": "part",
+      "oem_price_eur": 390,
+      "aftermarket_price_eur": 195,
+      "flat_price_eur": null,
+      "typical_estimate_line": "Panel repair or replacement, refinish, labour",
+      "operations": [
+        {
+          "operation_code": "OP-PANEL-REPAIR",
+          "hours": 2.5,
+          "paint_material_eur": null
+        },
+        {
+          "operation_code": "OP-PANEL-REPLACE",
+          "hours": 1.5,
+          "paint_material_eur": null
+        },
+        {
+          "operation_code": "OP-REFINISH",
+          "hours": 2.5,
+          "paint_material_eur": 150
+        }
+      ]
+    },
+    {
+      "part_code": "BODY-04",
+      "category": "body",
+      "name": "rear_quarter_panel",
+      "display_name": "Rear quarter panel",
+      "name_ro": "Aripă spate / panou sfert spate",
+      "aliases": [
+        "quarter_panel",
+        "rear_quarter",
+        "aripa_spate"
+      ],
+      "item_kind": "part",
+      "oem_price_eur": 620,
+      "aftermarket_price_eur": 310,
+      "flat_price_eur": null,
+      "typical_estimate_line": "Dent repair, refinish, labour; replacement where approved",
+      "operations": [
+        {
+          "operation_code": "OP-PANEL-REPAIR",
+          "hours": 3.0,
+          "paint_material_eur": null
+        },
+        {
+          "operation_code": "OP-PANEL-REPLACE",
+          "hours": 4.0,
+          "paint_material_eur": null
+        },
+        {
+          "operation_code": "OP-REFINISH",
+          "hours": 3.0,
+          "paint_material_eur": 180
+        }
+      ]
+    },
+    {
+      "part_code": "BODY-05",
+      "category": "body",
+      "name": "front_door_skin",
+      "display_name": "Front door skin",
+      "name_ro": "Ușă față",
+      "aliases": [
+        "front_door",
+        "door_skin_front",
+        "usa_fata"
+      ],
+      "item_kind": "part",
+      "oem_price_eur": 340,
+      "aftermarket_price_eur": 170,
+      "flat_price_eur": null,
+      "typical_estimate_line": "Dent/scratch repair, refinish, trim transfer",
+      "operations": [
+        {
+          "operation_code": "OP-PANEL-REPAIR",
+          "hours": 2.5,
+          "paint_material_eur": null
+        },
+        {
+          "operation_code": "OP-PANEL-REPLACE",
+          "hours": 2.5,
+          "paint_material_eur": null
+        },
+        {
+          "operation_code": "OP-REFINISH",
+          "hours": 2.5,
+          "paint_material_eur": 150
+        }
+      ]
+    },
+    {
+      "part_code": "BODY-06",
+      "category": "body",
+      "name": "rear_door_skin",
+      "display_name": "Rear door skin",
+      "name_ro": "Ușă spate",
+      "aliases": [
+        "rear_door",
+        "door_skin_rear",
+        "usa_spate"
+      ],
+      "item_kind": "part",
+      "oem_price_eur": 320,
+      "aftermarket_price_eur": 160,
+      "flat_price_eur": null,
+      "typical_estimate_line": "Dent/scratch repair, refinish, trim transfer",
+      "operations": [
+        {
+          "operation_code": "OP-PANEL-REPAIR",
+          "hours": 2.5,
+          "paint_material_eur": null
+        },
+        {
+          "operation_code": "OP-PANEL-REPLACE",
+          "hours": 2.5,
+          "paint_material_eur": null
+        },
+        {
+          "operation_code": "OP-REFINISH",
+          "hours": 2.5,
+          "paint_material_eur": 150
+        }
+      ]
+    },
+    {
+      "part_code": "BODY-07",
+      "category": "body",
+      "name": "hood",
+      "display_name": "Hood",
+      "name_ro": "Capotă",
+      "aliases": [
+        "bonnet",
+        "engine_hood",
+        "capota"
+      ],
+      "item_kind": "part",
+      "oem_price_eur": 560,
+      "aftermarket_price_eur": 290,
+      "flat_price_eur": null,
+      "typical_estimate_line": "Dent repair or replacement, refinish, labour",
+      "operations": [
+        {
+          "operation_code": "OP-PANEL-REPAIR",
+          "hours": 2.5,
+          "paint_material_eur": null
+        },
+        {
+          "operation_code": "OP-PANEL-REPLACE",
+          "hours": 2.0,
+          "paint_material_eur": null
+        },
+        {
+          "operation_code": "OP-REFINISH",
+          "hours": 2.5,
+          "paint_material_eur": 160
+        }
+      ]
+    },
+    {
+      "part_code": "BODY-08",
+      "category": "body",
+      "name": "tailgate_trunk_lid",
+      "display_name": "Tailgate / trunk lid",
+      "name_ro": "Hayon / capac portbagaj",
+      "aliases": [
+        "tailgate",
+        "trunk_lid",
+        "boot_lid",
+        "hayon"
+      ],
+      "item_kind": "part",
+      "oem_price_eur": 640,
+      "aftermarket_price_eur": 330,
+      "flat_price_eur": null,
+      "typical_estimate_line": "Dent repair or replacement, refinish, labour",
+      "operations": [
+        {
+          "operation_code": "OP-PANEL-REPAIR",
+          "hours": 2.5,
+          "paint_material_eur": null
+        },
+        {
+          "operation_code": "OP-PANEL-REPLACE",
+          "hours": 2.0,
+          "paint_material_eur": null
+        },
+        {
+          "operation_code": "OP-REFINISH",
+          "hours": 2.5,
+          "paint_material_eur": 160
+        }
+      ]
+    },
+    {
+      "part_code": "BODY-09",
+      "category": "body",
+      "name": "grille",
+      "display_name": "Grille",
+      "name_ro": "Grilă radiator",
+      "aliases": [
+        "grill",
+        "radiator_grille",
+        "grila"
+      ],
+      "item_kind": "part",
+      "oem_price_eur": 210,
+      "aftermarket_price_eur": 105,
+      "flat_price_eur": null,
+      "typical_estimate_line": "Replacement, clips/brackets, labour",
+      "operations": [
+        {
+          "operation_code": "OP-PANEL-REPLACE",
+          "hours": 0.5,
+          "paint_material_eur": null
+        }
+      ]
+    },
+    {
+      "part_code": "BODY-10",
+      "category": "body",
+      "name": "rocker_panel_sill",
+      "display_name": "Rocker panel / sill",
+      "name_ro": "Prag lateral",
+      "aliases": [
+        "rocker_panel",
+        "sill",
+        "side_sill",
+        "prag"
+      ],
+      "item_kind": "part",
+      "oem_price_eur": 280,
+      "aftermarket_price_eur": 140,
+      "flat_price_eur": null,
+      "typical_estimate_line": "Repair, corrosion treatment, refinish, labour",
+      "operations": [
+        {
+          "operation_code": "OP-PANEL-REPAIR",
+          "hours": 3.0,
+          "paint_material_eur": null
+        },
+        {
+          "operation_code": "OP-PANEL-REPLACE",
+          "hours": 3.5,
+          "paint_material_eur": null
+        },
+        {
+          "operation_code": "OP-REFINISH",
+          "hours": 2.0,
+          "paint_material_eur": 120
+        }
+      ]
+    },
+    {
+      "part_code": "BODY-11",
+      "category": "body",
+      "name": "bumper_retainer_clips",
+      "display_name": "Bumper retainer / clips",
+      "name_ro": "Suport și cleme bară",
+      "aliases": [
+        "bumper_clips",
+        "retainer",
+        "clips",
+        "brackets",
+        "cleme_bara"
+      ],
+      "item_kind": "kit",
+      "oem_price_eur": null,
+      "aftermarket_price_eur": null,
+      "flat_price_eur": 35,
+      "typical_estimate_line": "Replacement clips, brackets and retainers",
+      "operations": []
+    },
+    {
+      "part_code": "GLA-01",
+      "category": "glazing",
+      "name": "windshield",
+      "display_name": "Windshield",
+      "name_ro": "Parbriz",
+      "aliases": [
+        "windscreen",
+        "front_glass",
+        "parbriz"
+      ],
+      "item_kind": "part",
+      "oem_price_eur": 520,
+      "aftermarket_price_eur": 320,
+      "flat_price_eur": null,
+      "typical_estimate_line": "Glass unit, sealant/fitting kit, labour",
+      "operations": [
+        {
+          "operation_code": "OP-GLASS-REPLACE",
+          "hours": 2.0,
+          "paint_material_eur": null
+        },
+        {
+          "operation_code": "OP-GLASS-REPAIR",
+          "hours": 1.0,
+          "paint_material_eur": null
+        }
+      ]
+    },
+    {
+      "part_code": "GLA-02",
+      "category": "glazing",
+      "name": "rear_windshield",
+      "display_name": "Rear windshield",
+      "name_ro": "Lunetă",
+      "aliases": [
+        "rear_window",
+        "back_windshield",
+        "luneta"
+      ],
+      "item_kind": "part",
+      "oem_price_eur": 460,
+      "aftermarket_price_eur": 280,
+      "flat_price_eur": null,
+      "typical_estimate_line": "Glass unit, sealant/fitting kit, labour",
+      "operations": [
+        {
+          "operation_code": "OP-GLASS-REPLACE",
+          "hours": 2.0,
+          "paint_material_eur": null
+        }
+      ]
+    },
+    {
+      "part_code": "GLA-03",
+      "category": "glazing",
+      "name": "side_window",
+      "display_name": "Side window (front/rear door glass)",
+      "name_ro": "Geam lateral",
+      "aliases": [
+        "door_glass",
+        "side_glass",
+        "geam_lateral"
+      ],
+      "item_kind": "part",
+      "oem_price_eur": 210,
+      "aftermarket_price_eur": 120,
+      "flat_price_eur": null,
+      "typical_estimate_line": "Glass unit, regulator/clips if damaged, labour",
+      "operations": [
+        {
+          "operation_code": "OP-GLASS-REPLACE",
+          "hours": 1.0,
+          "paint_material_eur": null
+        }
+      ]
+    },
+    {
+      "part_code": "GLA-04",
+      "category": "glazing",
+      "name": "quarter_window_sunroof_glass",
+      "display_name": "Quarter window / sunroof glass",
+      "name_ro": "Geam triunghiular / trapă",
+      "aliases": [
+        "quarter_window",
+        "sunroof",
+        "sunroof_glass",
+        "geam_triunghiular"
+      ],
+      "item_kind": "part",
+      "oem_price_eur": 690,
+      "aftermarket_price_eur": 420,
+      "flat_price_eur": null,
+      "typical_estimate_line": "Glass unit, sealant, labour",
+      "operations": [
+        {
+          "operation_code": "OP-GLASS-REPLACE",
+          "hours": 2.5,
+          "paint_material_eur": null
+        }
+      ]
+    },
+    {
+      "part_code": "GLA-05",
+      "category": "glazing",
+      "name": "glass_sealant_fitting_kit",
+      "display_name": "Glass sealant / fitting kit",
+      "name_ro": "Kit montaj și adeziv geam",
+      "aliases": [
+        "sealant",
+        "fitting_kit",
+        "glass_kit",
+        "adhesive",
+        "kit_geam"
+      ],
+      "item_kind": "kit",
+      "oem_price_eur": null,
+      "aftermarket_price_eur": null,
+      "flat_price_eur": 45,
+      "typical_estimate_line": "Adhesive, primer, mouldings and clips",
+      "operations": []
+    },
+    {
+      "part_code": "LGT-01",
+      "category": "lighting",
+      "name": "headlight_assembly",
+      "display_name": "Headlight assembly",
+      "name_ro": "Far (ansamblu)",
+      "aliases": [
+        "headlight",
+        "headlamp",
+        "front_light",
+        "far"
+      ],
+      "item_kind": "part",
+      "oem_price_eur": 610,
+      "aftermarket_price_eur": 310,
+      "flat_price_eur": null,
+      "typical_estimate_line": "Lamp unit, carrier/brackets, labour, aiming",
+      "operations": [
+        {
+          "operation_code": "OP-LAMP-REPLACE",
+          "hours": 1.0,
+          "paint_material_eur": null
+        }
+      ]
+    },
+    {
+      "part_code": "LGT-02",
+      "category": "lighting",
+      "name": "taillight_assembly",
+      "display_name": "Taillight assembly",
+      "name_ro": "Lampă spate (ansamblu)",
+      "aliases": [
+        "taillight",
+        "tail_light",
+        "rear_light",
+        "lampa_spate"
+      ],
+      "item_kind": "part",
+      "oem_price_eur": 380,
+      "aftermarket_price_eur": 190,
+      "flat_price_eur": null,
+      "typical_estimate_line": "Lamp unit, seal, labour",
+      "operations": [
+        {
+          "operation_code": "OP-LAMP-REPLACE",
+          "hours": 0.5,
+          "paint_material_eur": null
+        }
+      ]
+    },
+    {
+      "part_code": "LGT-03",
+      "category": "lighting",
+      "name": "headlight_lens",
+      "display_name": "Headlight lens",
+      "name_ro": "Sticlă far",
+      "aliases": [
+        "headlight_glass",
+        "lens_front"
+      ],
+      "item_kind": "part",
+      "oem_price_eur": 240,
+      "aftermarket_price_eur": 120,
+      "flat_price_eur": null,
+      "typical_estimate_line": "Lens replacement where separately serviceable",
+      "operations": [
+        {
+          "operation_code": "OP-LAMP-REPLACE",
+          "hours": 1.5,
+          "paint_material_eur": null
+        }
+      ]
+    },
+    {
+      "part_code": "LGT-04",
+      "category": "lighting",
+      "name": "taillight_lens",
+      "display_name": "Taillight lens",
+      "name_ro": "Sticlă lampă spate",
+      "aliases": [
+        "taillight_glass",
+        "lens_rear"
+      ],
+      "item_kind": "part",
+      "oem_price_eur": 150,
+      "aftermarket_price_eur": 75,
+      "flat_price_eur": null,
+      "typical_estimate_line": "Lens replacement where separately serviceable",
+      "operations": [
+        {
+          "operation_code": "OP-LAMP-REPLACE",
+          "hours": 1.0,
+          "paint_material_eur": null
+        }
+      ]
+    },
+    {
+      "part_code": "LGT-05",
+      "category": "lighting",
+      "name": "led_bulb_module",
+      "display_name": "LED / bulb module",
+      "name_ro": "Modul LED / bec",
+      "aliases": [
+        "led_module",
+        "bulb",
+        "bulb_module"
+      ],
+      "item_kind": "part",
+      "oem_price_eur": 130,
+      "aftermarket_price_eur": 45,
+      "flat_price_eur": null,
+      "typical_estimate_line": "Module or bulb replacement, coding, labour",
+      "operations": [
+        {
+          "operation_code": "OP-LAMP-REPLACE",
+          "hours": 0.5,
+          "paint_material_eur": null
+        }
+      ]
+    },
+    {
+      "part_code": "WHL-01",
+      "category": "wheels_tyres",
+      "name": "tyre",
+      "display_name": "Tyre",
+      "name_ro": "Anvelopă",
+      "aliases": [
+        "tire",
+        "car_tire",
+        "anvelopa"
+      ],
+      "item_kind": "part",
+      "oem_price_eur": 160,
+      "aftermarket_price_eur": 95,
+      "flat_price_eur": null,
+      "typical_estimate_line": "Tyre unit, valve/TPMS service, fitting, balancing",
+      "operations": [
+        {
+          "operation_code": "OP-TYRE-FIT",
+          "hours": 0.5,
+          "paint_material_eur": null
+        }
+      ]
+    },
+    {
+      "part_code": "WHL-02",
+      "category": "wheels_tyres",
+      "name": "alloy_wheel_rim",
+      "display_name": "Alloy wheel / rim",
+      "name_ro": "Jantă din aliaj",
+      "aliases": [
+        "alloy_wheel",
+        "alloy_rim",
+        "rim",
+        "wheel_rim",
+        "janta"
+      ],
+      "item_kind": "part",
+      "oem_price_eur": 420,
+      "aftermarket_price_eur": 210,
+      "flat_price_eur": null,
+      "typical_estimate_line": "Repair or replacement, fitting, balancing",
+      "operations": [
+        {
+          "operation_code": "OP-RIM-REPLACE",
+          "hours": 0.5,
+          "paint_material_eur": null
+        }
+      ]
+    },
+    {
+      "part_code": "WHL-03",
+      "category": "wheels_tyres",
+      "name": "steel_wheel_rim",
+      "display_name": "Steel wheel / rim",
+      "name_ro": "Jantă din oțel",
+      "aliases": [
+        "steel_wheel",
+        "steel_rim",
+        "steelie"
+      ],
+      "item_kind": "part",
+      "oem_price_eur": 150,
+      "aftermarket_price_eur": 85,
+      "flat_price_eur": null,
+      "typical_estimate_line": "Repair or replacement, fitting, balancing",
+      "operations": [
+        {
+          "operation_code": "OP-RIM-REPLACE",
+          "hours": 0.5,
+          "paint_material_eur": null
+        }
+      ]
+    },
+    {
+      "part_code": "WHL-04",
+      "category": "wheels_tyres",
+      "name": "valve_stem_tpms_sensor",
+      "display_name": "Valve stem / TPMS sensor",
+      "name_ro": "Valvă / senzor presiune",
+      "aliases": [
+        "valve",
+        "valve_stem",
+        "tpms",
+        "tpms_sensor"
+      ],
+      "item_kind": "part",
+      "oem_price_eur": 70,
+      "aftermarket_price_eur": 35,
+      "flat_price_eur": null,
+      "typical_estimate_line": "Valve or sensor replacement, programming",
+      "operations": [
+        {
+          "operation_code": "OP-TPMS-SERVICE",
+          "hours": 0.5,
+          "paint_material_eur": null
+        }
+      ]
+    },
+    {
+      "part_code": "WHL-05",
+      "category": "wheels_tyres",
+      "name": "wheel_balancing_weights",
+      "display_name": "Wheel balancing / weights",
+      "name_ro": "Echilibrare roată / plumbi",
+      "aliases": [
+        "balancing",
+        "wheel_balancing",
+        "balance_weights",
+        "echilibrare"
+      ],
+      "item_kind": "service",
+      "oem_price_eur": null,
+      "aftermarket_price_eur": null,
+      "flat_price_eur": null,
+      "typical_estimate_line": "Balancing labour, weights, run-out check",
+      "operations": [
+        {
+          "operation_code": "OP-WHEEL-BALANCE",
+          "hours": 0.5,
+          "paint_material_eur": null
+        }
+      ]
+    }
+  ]
+}
