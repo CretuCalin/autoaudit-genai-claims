@@ -246,3 +246,11 @@ data/estimates/*.pdf
 # Generated intermediate / downloaded artifacts
 data/eval_dataset.json.bak
 *.tmp
+
+# =====================================================================
+# Phase 1 — Terraform / AWS infrastructure
+# =====================================================================
+infra/terraform/.terraform/
+*.tfstate*
+infra/terraform/terraform.tfvars
+.env
