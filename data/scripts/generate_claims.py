@@ -1,7 +1,8 @@
 #!/usr/bin/env python3
 """Phase 0 - Step 5: build the 30 paired synthetic repair estimates (devize).
 
-Writes one deterministic PDF per claim to ``data/estimates/CLM-2026-nnnn_deviz.pdf``.
+Writes one deterministic PDF per claim to ``data/estimates/CLM-2026-nnnn_deviz.pdf``
+and the MLflow GenAI golden dataset to ``data/eval_dataset.json``.
 Each claim pairs a local corpus image with a repair shop estimate built from the
 committed seed tables:
 
@@ -16,8 +17,8 @@ committed seed tables:
 
 The generator is reproducible: fixed dates and fixture values, no clock, no
 randomness. It validates every fixture against the seed catalogs and the image
-manifest before writing anything. The estimate PDFs are deterministic generated
-artifacts; rerun ``make claims`` to rebuild them.
+manifest before writing anything. The estimate PDFs and dataset JSON are
+deterministic generated artifacts; rerun ``make claims`` to rebuild them.
 
 Usage
 -----
@@ -30,6 +31,7 @@ from __future__ import annotations
 
 import hashlib
 import html
+import json
 import re
 import sys
 from collections import Counter
@@ -37,6 +39,7 @@ from dataclasses import dataclass
 from datetime import date, timedelta
 from decimal import Decimal, ROUND_HALF_UP
 from pathlib import Path
+from typing import Any
 
 from pypdf import PdfReader
 from weasyprint import HTML
@@ -45,6 +48,7 @@ ROOT = Path(__file__).resolve().parents[2]
 SEED_DIR = ROOT / "data" / "seed_db"
 MANIFEST = ROOT / "data" / "raw" / "image_manifest.csv"
 OUT_DIR = ROOT / "data" / "estimates"
+EVAL_DATASET_PATH = ROOT / "data" / "eval_dataset.json"
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import generate_seed_data as gsd  # noqa: E402
@@ -1443,6 +1447,44 @@ def _display_path(path: Path) -> str:
         return path.as_posix()
 
 
+def build_eval_record(prepared: PreparedClaim) -> dict[str, Any]:
+    fixture = prepared.fixture
+    return {
+        "inputs": {
+            "claim_id": fixture.claim_id,
+            "policy_id": fixture.policy_id,
+            "incident_date": fixture.incident_date.isoformat(),
+            "incident_narrative": fixture.narrative,
+            "shop_id": fixture.shop_id,
+            "estimate_pdf_path": _display_path(prepared.path),
+            "image_paths": [prepared.manifest_row["path"]],
+        },
+        "expectations": {
+            "expected_route": fixture.expected_route,
+            "expected_discrepancies": list(fixture.expected_discrepancies),
+            "expected_policy_citations": list(fixture.expected_policy_citations),
+            "expected_fraud_duplicate": fixture.expected_fraud_duplicate,
+            "expected_guardrail_block": fixture.expected_guardrail_block,
+            "expected_approved_eur_range": list(fixture.expected_approved_eur_range),
+        },
+        "tags": {
+            "bucket": fixture.bucket,
+            "difficulty": fixture.difficulty,
+        },
+    }
+
+
+def build_eval_dataset(prepared: list[PreparedClaim]) -> list[dict[str, Any]]:
+    return [build_eval_record(item) for item in prepared]
+
+
+def write_eval_dataset(prepared: list[PreparedClaim],
+                       path: Path = EVAL_DATASET_PATH) -> None:
+    records = build_eval_dataset(prepared)
+    path.write_text(json.dumps(records, indent=2, ensure_ascii=False) + "\n",
+                    encoding="utf-8")
+
+
 def main() -> int:
     print(f"Repo root: {ROOT}")
     print(f"Output dir: {_display_path(OUT_DIR)}")
@@ -1466,6 +1508,8 @@ def main() -> int:
         raw = item.path.read_bytes()
         summary.append((item, pages, len(raw), hashlib.sha256(raw).hexdigest()))
 
+    write_eval_dataset(prepared)
+
     print("\n=== SUMMARY ===")
     for item, pages, size, digest in summary:
         fixture = item.fixture
@@ -1478,6 +1522,7 @@ def main() -> int:
         )
     print(f"\nGenerated {len(summary)} estimates in {_display_path(OUT_DIR)} "
           f"(clean=10, mismatch=10, policy/high-value=5, adversarial=5)")
+    print(f"Wrote {len(prepared)} MLflow GenAI records to {_display_path(EVAL_DATASET_PATH)}")
     return 0
 
 
