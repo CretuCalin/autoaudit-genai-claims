@@ -26,3 +26,15 @@ variable "enable_ecs_services" {
   type        = bool
   default     = false
 }
+
+variable "enable_container_insights" {
+  description = "Whether ECS Container Insights is enabled (default false to avoid CloudWatch cost)."
+  type        = bool
+  default     = false
+}
+
+variable "bedrock_embedding_region" {
+  description = "Region hosting the Nova Multimodal Embeddings model."
+  type        = string
+  default     = "us-east-1"
+}
