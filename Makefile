@@ -13,7 +13,7 @@ CHECK := $(UV) run --env-file .env python
 
 .PHONY: help
 help:
-	@echo "AutoAudit Phase 0 targets:"
+	@echo "AutoAudit targets:"
 	@echo "  make sync            Install/upgrade deps into .venv (uv sync)"
 	@echo "  make check-env       Verify all Phase 0 packages import"
 	@echo "  make weasyprint      Render a tiny test PDF to confirm WeasyPrint works"
@@ -23,6 +23,14 @@ help:
 	@echo "  make claims          Run data/scripts/generate_claims.py (Step 5)"
 	@echo "  make validate        Run data/scripts/validate_dataset.py (Step 6)"
 	@echo "  make test            Run pytest"
+	@echo "  make tf-init         Initialize Terraform"
+	@echo "  make tf-plan         Plan Terraform changes"
+	@echo "  make tf-apply        Apply Terraform changes"
+	@echo "  make tf-destroy      Destroy Terraform resources"
+	@echo "  make phase1-upload   Upload Phase 0 artifacts to S3"
+	@echo "  make phase1-verify   Run all Phase 1 live verification scripts"
+	@echo "  make compose-up      Start local Qdrant + stub services"
+	@echo "  make compose-down    Stop local services"
 
 .PHONY: sync
 sync:
@@ -59,3 +67,45 @@ validate:
 .PHONY: test
 test:
 	$(RUN) -m pytest
+
+# ---------------------------------------------------------------------------
+# Phase 1 — Terraform, AWS verification and local Docker Compose
+# ---------------------------------------------------------------------------
+
+TF_DIR := infra/terraform
+
+.PHONY: tf-init
+tf-init:
+	terraform -chdir=$(TF_DIR) init
+
+.PHONY: tf-plan
+tf-plan:
+	terraform -chdir=$(TF_DIR) plan
+
+.PHONY: tf-apply
+tf-apply:
+	terraform -chdir=$(TF_DIR) apply -auto-approve
+
+.PHONY: tf-destroy
+tf-destroy:
+	terraform -chdir=$(TF_DIR) destroy -auto-approve
+
+.PHONY: phase1-upload
+phase1-upload:
+	$(RUN) scripts/upload_phase0_to_s3.py
+
+.PHONY: phase1-verify
+phase1-verify:
+	$(RUN) scripts/aws_preflight.py
+	$(RUN) scripts/upload_phase0_to_s3.py --verify
+	$(RUN) scripts/test_guardrail.py
+	$(RUN) scripts/test_bedrock_models.py
+	$(RUN) scripts/test_dynamodb_saver.py
+
+.PHONY: compose-up
+compose-up:
+	docker compose up -d --build
+
+.PHONY: compose-down
+compose-down:
+	docker compose down

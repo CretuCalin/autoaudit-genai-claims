@@ -1,5 +1,7 @@
-aws_region          = "eu-central-1"
-project_name        = "autoaudit"
-env                 = "dev"
-alert_email         = "you@example.com"
-enable_ecs_services = false
+aws_region                = "eu-central-1"
+project_name              = "autoaudit"
+env                       = "dev"
+alert_email               = "you@example.com"
+enable_ecs_services       = false
+enable_container_insights = false
+bedrock_embedding_region  = "us-east-1"

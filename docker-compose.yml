@@ -1,0 +1,70 @@
+services:
+  qdrant:
+    image: qdrant/qdrant:latest
+    ports:
+      - "6333:6333"
+    volumes:
+      - qdrant_storage:/qdrant/storage
+
+  claims-agent:
+    build:
+      context: ./services/health_stub
+    environment:
+      SERVICE_NAME: claims-agent
+      PORT: "8000"
+      AWS_REGION: ${AWS_REGION:-eu-central-1}
+      S3_BUCKET: ${S3_ARTIFACTS_BUCKET:-}
+      DYNAMODB_CHECKPOINTS_TABLE: ${DYNAMODB_CHECKPOINTS_TABLE:-langgraph_checkpoints}
+      GUARDRAIL_ID: ${BEDROCK_GUARDRAIL_ID:-}
+      GUARDRAIL_VERSION: ${BEDROCK_GUARDRAIL_VERSION:-}
+      QDRANT_URL: http://qdrant:6333
+    ports:
+      - "8000:8000"
+
+  mcp-cv-vision:
+    build:
+      context: ./services/health_stub
+    environment:
+      SERVICE_NAME: mcp-cv-vision
+      PORT: "8001"
+      AWS_REGION: ${AWS_REGION:-eu-central-1}
+      S3_BUCKET: ${S3_ARTIFACTS_BUCKET:-}
+      DYNAMODB_CHECKPOINTS_TABLE: ${DYNAMODB_CHECKPOINTS_TABLE:-langgraph_checkpoints}
+      GUARDRAIL_ID: ${BEDROCK_GUARDRAIL_ID:-}
+      GUARDRAIL_VERSION: ${BEDROCK_GUARDRAIL_VERSION:-}
+      QDRANT_URL: http://qdrant:6333
+    ports:
+      - "8001:8001"
+
+  mcp-policy-claims:
+    build:
+      context: ./services/health_stub
+    environment:
+      SERVICE_NAME: mcp-policy-claims
+      PORT: "8002"
+      AWS_REGION: ${AWS_REGION:-eu-central-1}
+      S3_BUCKET: ${S3_ARTIFACTS_BUCKET:-}
+      DYNAMODB_CHECKPOINTS_TABLE: ${DYNAMODB_CHECKPOINTS_TABLE:-langgraph_checkpoints}
+      GUARDRAIL_ID: ${BEDROCK_GUARDRAIL_ID:-}
+      GUARDRAIL_VERSION: ${BEDROCK_GUARDRAIL_VERSION:-}
+      QDRANT_URL: http://qdrant:6333
+    ports:
+      - "8002:8002"
+
+  mcp-parts-pricing:
+    build:
+      context: ./services/health_stub
+    environment:
+      SERVICE_NAME: mcp-parts-pricing
+      PORT: "8003"
+      AWS_REGION: ${AWS_REGION:-eu-central-1}
+      S3_BUCKET: ${S3_ARTIFACTS_BUCKET:-}
+      DYNAMODB_CHECKPOINTS_TABLE: ${DYNAMODB_CHECKPOINTS_TABLE:-langgraph_checkpoints}
+      GUARDRAIL_ID: ${BEDROCK_GUARDRAIL_ID:-}
+      GUARDRAIL_VERSION: ${BEDROCK_GUARDRAIL_VERSION:-}
+      QDRANT_URL: http://qdrant:6333
+    ports:
+      - "8003:8003"
+
+volumes:
+  qdrant_storage:
